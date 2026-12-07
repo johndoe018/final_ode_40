@@ -1,0 +1,322 @@
+[
+  {
+    "id": "D01",
+    "title": "Subtract a negative cross-product",
+    "topic": "matrices",
+    "subtopic": "matrix-algebra",
+    "question": "Compute the determinant of $\\begin{pmatrix}2 & -3\\\\5 & 1\\end{pmatrix}$.",
+    "answer": "$17$",
+    "explanation": "The diagonal product is $2$, and the off-diagonal product is $-15$. Subtracting gives $2-(-15)=17$.",
+    "category": "Incorrect determinant"
+  },
+  {
+    "id": "D02",
+    "title": "Track two negative factors",
+    "topic": "matrices",
+    "subtopic": "matrix-algebra",
+    "question": "Compute the determinant of $\\begin{pmatrix}-2 & -4\\\\-3 & 5\\end{pmatrix}$.",
+    "answer": "$-22$",
+    "explanation": "Compute $(-2)(5)-(-4)(-3)=-10-12=-22$. The second product is positive before it is subtracted.",
+    "category": "Incorrect determinant"
+  },
+  {
+    "id": "D03",
+    "title": "Expand across a sparse row",
+    "topic": "matrices",
+    "subtopic": "matrix-algebra",
+    "question": "Compute the determinant of $\\begin{pmatrix}0 & 4 & 0\\\\3 & 1 & -2\\\\5 & 0 & 1\\end{pmatrix}$.",
+    "answer": "$-52$",
+    "explanation": "The only nonzero entry in row one is in column two, which has cofactor sign $-$. The minor is $3-(-10)=13$, giving $-4(13)=-52$.",
+    "category": "Incorrect determinant"
+  },
+  {
+    "id": "D04",
+    "title": "Use the last cofactor sign",
+    "topic": "matrices",
+    "subtopic": "matrix-algebra",
+    "question": "Compute the determinant of $\\begin{pmatrix}0 & 0 & -2\\\\3 & 1 & 1\\\\-4 & 2 & 5\\end{pmatrix}$.",
+    "answer": "$-20$",
+    "explanation": "Position $(1,3)$ has cofactor sign $+$. Its minor is $3(2)-1(-4)=10$, so the determinant is $(-2)(10)=-20$.",
+    "category": "Incorrect determinant"
+  },
+  {
+    "id": "D05",
+    "title": "Keep the Wronskian column order",
+    "topic": "theory",
+    "subtopic": "wronskian",
+    "question": "Compute the Wronskian of $t^{2}$ followed by $t^{3}$.",
+    "answer": "$t^{4}$",
+    "explanation": "Compute $t^2(3t^2)-t^3(2t)=t^4$ in the given order.",
+    "category": "Incorrect Wronskian"
+  },
+  {
+    "id": "D06",
+    "title": "Wronskian of opposite exponentials",
+    "topic": "theory",
+    "subtopic": "wronskian",
+    "question": "Compute the Wronskian of $e^{- 2 t}$ followed by $e^{2 t}$.",
+    "answer": "$4$",
+    "explanation": "The second column derivative has coefficient $+2$ and the first has coefficient $-2$, so $W=2-(-2)=4$.",
+    "category": "Incorrect Wronskian"
+  },
+  {
+    "id": "D07",
+    "title": "Wronskian of sine before cosine",
+    "topic": "theory",
+    "subtopic": "wronskian",
+    "question": "Compute the Wronskian of $\\sin{\\left(3 t \\right)}$ followed by $\\cos{\\left(3 t \\right)}$.",
+    "answer": "$-3$",
+    "explanation": "The cosine derivative is $-3\\sin3t$. Thus $W=-3\\sin^23t-3\\cos^23t=-3$.",
+    "category": "Incorrect Wronskian"
+  },
+  {
+    "id": "D08",
+    "title": "Logarithmic Wronskian",
+    "topic": "theory",
+    "subtopic": "wronskian",
+    "question": "Compute the Wronskian of $t$ followed by $t \\log{\\left(t \\right)}$. Work on $t>0$.",
+    "answer": "$t$",
+    "explanation": "On $t>0$, $(t\\ln t)'=\\ln t+1$. The logarithm cancels from $t(\\ln t+1)-t\\ln t$, leaving $t$.",
+    "category": "Incorrect Wronskian"
+  },
+  {
+    "id": "D09",
+    "title": "Negate one negative off-diagonal entry",
+    "topic": "matrices",
+    "subtopic": "matrix-algebra",
+    "question": "Find the inverse of $\\begin{pmatrix}2 & -3\\\\1 & 4\\end{pmatrix}$.",
+    "answer": "$\\begin{pmatrix}\\frac{4}{11} & \\frac{3}{11}\\\\- \\frac{1}{11} & \\frac{2}{11}\\end{pmatrix}$",
+    "explanation": "The determinant is $2(4)-(-3)(1)=11$. Swap the diagonal entries, negate both off-diagonal entries, and divide by $11$.",
+    "category": "Incorrect matrix inverse"
+  },
+  {
+    "id": "D10",
+    "title": "Divide every entry by a negative determinant",
+    "topic": "matrices",
+    "subtopic": "matrix-algebra",
+    "question": "Find the inverse of $\\begin{pmatrix}1 & 2\\\\3 & 2\\end{pmatrix}$.",
+    "answer": "$\\begin{pmatrix}- \\frac{1}{2} & \\frac{1}{2}\\\\\\frac{3}{4} & - \\frac{1}{4}\\end{pmatrix}$",
+    "explanation": "The determinant is $2-6=-4$. The scalar $-1/4$ multiplies every entry of the adjugate and reverses each nonzero sign.",
+    "category": "Incorrect matrix inverse"
+  },
+  {
+    "id": "D11",
+    "title": "Keep the inverse of a shear triangular",
+    "topic": "matrices",
+    "subtopic": "matrix-algebra",
+    "question": "Find the inverse of $\\begin{pmatrix}1 & 0\\\\-5 & 1\\end{pmatrix}$.",
+    "answer": "$\\begin{pmatrix}1 & 0\\\\5 & 1\\end{pmatrix}$",
+    "explanation": "The determinant is $1$. The lower-left entry changes from $-5$ to $+5$, so the product cancels that entry.",
+    "category": "Incorrect matrix inverse"
+  },
+  {
+    "id": "D12",
+    "title": "Invert an anti-diagonal matrix",
+    "topic": "matrices",
+    "subtopic": "matrix-algebra",
+    "question": "Find the inverse of $\\begin{pmatrix}0 & -2\\\\3 & 0\\end{pmatrix}$.",
+    "answer": "$\\begin{pmatrix}0 & \\frac{1}{3}\\\\- \\frac{1}{2} & 0\\end{pmatrix}$",
+    "explanation": "The determinant is $0-(-2)(3)=6$. The diagonal stays zero and the off-diagonal signs reverse before division.",
+    "category": "Incorrect matrix inverse"
+  },
+  {
+    "id": "D13",
+    "title": "Sine with a negative inner derivative",
+    "topic": "homogeneous",
+    "subtopic": "complex-roots",
+    "question": "Find the first derivative of $- \\sin{\\left(3 t - 1 \\right)}$ with respect to $t$.",
+    "answer": "$- 3 \\cos{\\left(3 t - 1 \\right)}$",
+    "explanation": "Differentiate sine to cosine, then multiply by the inner derivative $-3$.",
+    "category": "Incorrect derivative"
+  },
+  {
+    "id": "D14",
+    "title": "Cosine carries a minus sign",
+    "topic": "homogeneous",
+    "subtopic": "complex-roots",
+    "question": "Find the first derivative of $\\cos{\\left(2 t + 1 \\right)}$ with respect to $t$.",
+    "answer": "$- 2 \\sin{\\left(2 t + 1 \\right)}$",
+    "explanation": "The derivative of cosine is negative sine. The inner derivative contributes the additional factor $2$.",
+    "category": "Incorrect derivative"
+  },
+  {
+    "id": "D15",
+    "title": "Product rule with cosine",
+    "topic": "homogeneous",
+    "subtopic": "complex-roots",
+    "question": "Find the first derivative of $t \\cos{\\left(t \\right)}$ with respect to $t$.",
+    "answer": "$- t \\sin{\\left(t \\right)} + \\cos{\\left(t \\right)}$",
+    "explanation": "Differentiate $t$ in the first product term and $\\cos t$ in the second. The second contribution is $-t\\sin t$.",
+    "category": "Incorrect derivative"
+  },
+  {
+    "id": "D16",
+    "title": "Differentiate a damped sine twice",
+    "topic": "homogeneous",
+    "subtopic": "complex-roots",
+    "question": "Find the second derivative of $e^{- t} \\sin{\\left(2 t \\right)}$ with respect to $t$.",
+    "answer": "$\\left(- 3 \\sin{\\left(2 t \\right)} - 4 \\cos{\\left(2 t \\right)}\\right) e^{- t}$",
+    "explanation": "The first derivative is $e^{-t}(2\\cos2t-\\sin2t)$. The derivative of the exponential and the derivative of $-\\sin2t$ each contribute a term $-2e^{-t}\\cos2t$.",
+    "category": "Incorrect derivative"
+  },
+  {
+    "id": "D17",
+    "title": "Trace term with a negative diagonal entry",
+    "topic": "matrices",
+    "subtopic": "eigendata",
+    "question": "For $A=\\begin{pmatrix}-1 & 2\\\\3 & 4\\end{pmatrix}$, expand the monic characteristic polynomial $\\det(\\lambda I-A)$.",
+    "answer": "$\\lambda^{2} - 3 \\lambda - 10$",
+    "explanation": "The trace is $3$ and the determinant is $(-1)(4)-2(3)=-10$. The coefficient of $\\lambda$ is the negative trace.",
+    "category": "Incorrect characteristic polynomial"
+  },
+  {
+    "id": "D18",
+    "title": "Negative off-diagonal entry",
+    "topic": "matrices",
+    "subtopic": "eigendata",
+    "question": "For $A=\\begin{pmatrix}2 & -3\\\\4 & 1\\end{pmatrix}$, expand the monic characteristic polynomial $\\det(\\lambda I-A)$.",
+    "answer": "$\\lambda^{2} - 3 \\lambda + 14$",
+    "explanation": "The off-diagonal product is $-12$. Subtract it from $(\\lambda-2)(\\lambda-1)$ to obtain the constant term $14$.",
+    "category": "Incorrect characteristic polynomial"
+  },
+  {
+    "id": "D19",
+    "title": "Zero trace and positive determinant",
+    "topic": "matrices",
+    "subtopic": "eigendata",
+    "question": "For $A=\\begin{pmatrix}3 & -5\\\\2 & -3\\end{pmatrix}$, expand the monic characteristic polynomial $\\det(\\lambda I-A)$.",
+    "answer": "$\\lambda^{2} + 1$",
+    "explanation": "The terms linear in $\\lambda$ cancel, and the determinant is $-9-(-10)=1$.",
+    "category": "Incorrect characteristic polynomial"
+  },
+  {
+    "id": "D20",
+    "title": "Factor a three-dimensional block",
+    "topic": "matrices",
+    "subtopic": "eigendata",
+    "question": "For $A=\\begin{pmatrix}0 & 2 & 0\\\\-3 & 1 & 0\\\\1 & 4 & -2\\end{pmatrix}$, expand the monic characteristic polynomial $\\det(\\lambda I-A)$.",
+    "answer": "$\\lambda^{3} + \\lambda^{2} + 4 \\lambda + 12$",
+    "explanation": "Expand along column three. The expression is $(\\lambda+2)[\\lambda(\\lambda-1)+6]$, which expands to $\\lambda^3+\\lambda^2+4\\lambda+12$.",
+    "category": "Incorrect characteristic polynomial"
+  },
+  {
+    "id": "D21",
+    "title": "Variation signs with a negative Wronskian",
+    "topic": "scalar-variation",
+    "subtopic": "variation-second",
+    "question": "Use the ordered basis $y_1=e^{t}$, $y_2=e^{- t}$ and normalized forcing $1$. Find $W$, $u_1'$ and $u_2'$.",
+    "answer": "$W=-2$, $u_1'=\\frac{e^{- t}}{2}$, $u_2'=- \\frac{e^{t}}{2}$.",
+    "explanation": "Since $W=-2$, the explicit minus sign in $u_1'=-y_2g/W$ cancels, while $u_2'=y_1g/W$ stays negative.",
+    "category": "Incorrect plus/minus sign"
+  },
+  {
+    "id": "D22",
+    "title": "Variation with sine in the first column",
+    "topic": "scalar-variation",
+    "subtopic": "variation-second",
+    "question": "Use the ordered basis $y_1=\\sin{\\left(t \\right)}$, $y_2=\\cos{\\left(t \\right)}$ and normalized forcing $2$. Find $W$, $u_1'$ and $u_2'$.",
+    "answer": "$W=-1$, $u_1'=2 \\cos{\\left(t \\right)}$, $u_2'=- 2 \\sin{\\left(t \\right)}$.",
+    "explanation": "The basis order gives $W=-1$. Substitute into $-y_2g/W$ and $y_1g/W$ in that order.",
+    "category": "Incorrect plus/minus sign"
+  },
+  {
+    "id": "D23",
+    "title": "Normalize the forcing before Cramer’s rule",
+    "topic": "scalar-variation",
+    "subtopic": "variation-second",
+    "question": "Use the ordered basis $y_1=1$, $y_2=t$. The original equation is $2y''=-3$. Find $W$, $u_1'$ and $u_2'$.",
+    "answer": "$W=1$, $u_1'=\\frac{3 t}{2}$, $u_2'=- \\frac{3}{2}$.",
+    "explanation": "Normalize to $y''=-3/2$. Because $W=1$, the auxiliary equations give $u_2'=-3/2$ and $u_1'=-t u_2'=3t/2$.",
+    "category": "Incorrect plus/minus sign"
+  },
+  {
+    "id": "D24",
+    "title": "Positive Wronskian with a negative forcing",
+    "topic": "scalar-variation",
+    "subtopic": "variation-second",
+    "question": "Use the ordered basis $y_1=t$, $y_2=t^{2}$ and normalized forcing $- \\frac{1}{t}$. Work on $t>0$. Find $W$, $u_1'$ and $u_2'$.",
+    "answer": "$W=t^{2}$, $u_1'=\\frac{1}{t}$, $u_2'=- \\frac{1}{t^{2}}$.",
+    "explanation": "The Wronskian is $t^2$. The explicit minus sign and the negative forcing cancel for $u_1'$, and reinforce the negative sign of $u_2'$.",
+    "category": "Incorrect plus/minus sign"
+  },
+  {
+    "id": "D25",
+    "title": "Normalize an eigenvector with negative imaginary part",
+    "topic": "systems",
+    "subtopic": "complex",
+    "question": "For $A=\\begin{pmatrix}1 & -2\\\\2 & 1\\end{pmatrix}$ and $\\lambda=1 + 2 i$, find the eigenvector whose first component is $1$.",
+    "answer": "$\\begin{pmatrix}1\\\\- i\\end{pmatrix}$",
+    "explanation": "The first row is $-2i-2v_2=0$, so $v_2=-i$. The second row then also vanishes.",
+    "category": "Incorrect eigenvector"
+  },
+  {
+    "id": "D26",
+    "title": "Solve a complex eigenvector with a fraction",
+    "topic": "systems",
+    "subtopic": "complex",
+    "question": "For $A=\\begin{pmatrix}1 & 4\\\\-1 & 1\\end{pmatrix}$ and $\\lambda=1 + 2 i$, find the eigenvector whose first component is $1$.",
+    "answer": "$\\begin{pmatrix}1\\\\\\frac{i}{2}\\end{pmatrix}$",
+    "explanation": "The first row yields $-2i+4v_2=0$, so $v_2=i/2$. The off-diagonal entry is $+4$.",
+    "category": "Incorrect eigenvector"
+  },
+  {
+    "id": "D27",
+    "title": "Use the lower member of a conjugate pair",
+    "topic": "systems",
+    "subtopic": "complex",
+    "question": "For $A=\\begin{pmatrix}-1 & 2\\\\-2 & -1\\end{pmatrix}$ and $\\lambda=-1 - 2 i$, find the eigenvector whose first component is $1$.",
+    "answer": "$\\begin{pmatrix}1\\\\- i\\end{pmatrix}$",
+    "explanation": "Subtracting the negative-imaginary eigenvalue gives the first row $2i+2v_2=0$. The second component is $-i$.",
+    "category": "Incorrect eigenvector"
+  },
+  {
+    "id": "D28",
+    "title": "Keep real and imaginary parts in the same component",
+    "topic": "systems",
+    "subtopic": "complex",
+    "question": "For $A=\\begin{pmatrix}3 & -2\\\\4 & -1\\end{pmatrix}$ and $\\lambda=1 + 2 i$, find the eigenvector whose first component is $1$.",
+    "answer": "$\\begin{pmatrix}1\\\\1 - i\\end{pmatrix}$",
+    "explanation": "The first row gives $(2-2i)-2v_2=0$. Divide by $2$ to get $v_2=1-i$, then verify the second row.",
+    "category": "Incorrect eigenvector"
+  },
+  {
+    "id": "D29",
+    "title": "Isolate a forcing after crossing the equals sign",
+    "topic": "first-order",
+    "subtopic": "linear",
+    "question": "Write $y'-3y+2t=5$ in the form $y'+p(t)y=q(t)$.",
+    "answer": "$y' - 3 y=5 - 2 t$.",
+    "explanation": "Subtract $2t$ on both sides to obtain $y'-3y=5-2t$.",
+    "category": "Incorrect standard form"
+  },
+  {
+    "id": "D30",
+    "title": "Divide by a negative leading coefficient",
+    "topic": "first-order",
+    "subtopic": "linear",
+    "question": "Write $-2y'+4y=6t$ in the form $y'+p(t)y=q(t)$.",
+    "answer": "$y' - 2 y=- 3 t$.",
+    "explanation": "Divide every term by $-2$. The left coefficient becomes $-2$ and the forcing becomes $-3t$.",
+    "category": "Incorrect standard form"
+  },
+  {
+    "id": "D31",
+    "title": "Move a dependent term before dividing",
+    "topic": "first-order",
+    "subtopic": "linear",
+    "question": "Write $ty'=3y-t^2$ in the form $y'+p(t)y=q(t)$. Assume $t\\ne0$.",
+    "answer": "$y' - \\frac{3 y}{t}=- t$.",
+    "explanation": "Subtract $3y$ from both sides, then divide by $t$. The coefficient of $y$ is $-3/t$.",
+    "category": "Incorrect standard form"
+  },
+  {
+    "id": "D32",
+    "title": "Combine dependent terms across the equality",
+    "topic": "first-order",
+    "subtopic": "linear",
+    "question": "Write $3y'-2y+t=y-4$ in the form $y'+p(t)y=q(t)$.",
+    "answer": "$y' - y=- \\frac{t}{3} - \\frac{4}{3}$.",
+    "explanation": "Subtract $y$ and $t$ from both sides. Then $3y'-3y=-4-t$. Divide through by $3$.",
+    "category": "Incorrect standard form"
+  }
+]

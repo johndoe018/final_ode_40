@@ -1,0 +1,2098 @@
+[
+  {
+    "id": "M001",
+    "title": "Order matters in matrix products",
+    "midterm": 2,
+    "topic": "matrices",
+    "subtopic": "matrix-algebra",
+    "tags": [],
+    "source": {
+      "style": "Boyce",
+      "section": "7.2"
+    },
+    "difficulty": "Easy",
+    "minutes": 5,
+    "points": 3,
+    "question": "Let $A=\\begin{bmatrix}2 & -3\\\\4 & 1\\end{bmatrix}$ and $B=\\begin{bmatrix}-1 & 2\\\\3 & -2\\end{bmatrix}$. Compute $AB$ and $BA$. Identify an entry that proves they differ.",
+    "hints": [
+      "Take row 1 of the left matrix dotted with column 1 of the right one.",
+      "The leading entries are $2(-1)+(-3)3$ and $(-1)2+2(4)$."
+    ],
+    "answer": "$$AB=\\begin{bmatrix}-11 & 10\\\\-1 & 6\\end{bmatrix}$$ $$BA=\\begin{bmatrix}6 & 5\\\\-2 & -11\\end{bmatrix}$$ ",
+    "steps": [
+      "The first row of $AB$ uses $(2,-3)$ with the two columns of $B$, yielding $(-11,10)$.",
+      "The second row uses $(4,1)$ and gives $(-1,6)$.",
+      "For $BA$, apply the rows of $B$ to the columns of $A$. The resulting rows are $(6,5)$ and $(-2,-11)$. The $(1,1)$ entries already differ."
+    ],
+    "verify": "Recalculate one entry of each product directly as a row–column dot product.",
+    "mistakes": [
+      "Multiplying matching entries",
+      "Reversing the order of the factors"
+    ],
+    "prerequisites": [],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M002",
+    "title": "Inverse with a negative determinant",
+    "midterm": 2,
+    "topic": "matrices",
+    "subtopic": "matrix-algebra",
+    "tags": [],
+    "source": {
+      "style": "Boyce",
+      "section": "7.2"
+    },
+    "difficulty": "Easy",
+    "minutes": 5,
+    "points": 3,
+    "question": "Find $A^{-1}$ for $A=\\begin{bmatrix}3 & -2\\\\5 & -4\\end{bmatrix}$ and use it to solve $AX=\\begin{bmatrix}7\\\\11\\end{bmatrix}$.",
+    "hints": [
+      "For a $2\\times2$ matrix, compute $ad-bc$ first.",
+      "Swap the diagonal terms and negate the off-diagonal terms."
+    ],
+    "answer": "$$A^{-1}=\\begin{bmatrix}2 & -1\\\\\\frac{5}{2} & - \\frac{3}{2}\\end{bmatrix}$$ $$X=\\begin{bmatrix}3\\\\1\\end{bmatrix}$$ ",
+    "steps": [
+      "The determinant is $3(-4)-(-2)5=-2$, so the inverse exists.",
+      "The adjugate is $\\begin{bmatrix}-4 & 2\\\\-5 & 3\\end{bmatrix}$. Multiply it by $-1/2$.",
+      "Left-multiplying the right-hand side by the inverse yields $\\begin{bmatrix}3\\\\1\\end{bmatrix}$."
+    ],
+    "verify": "Multiply to check $AA^{-1}=I$, then substitute into both original rows.",
+    "mistakes": [
+      "Dropping the negative determinant",
+      "Negating the diagonal entries"
+    ],
+    "prerequisites": [],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M003",
+    "title": "Consistent system with four equations",
+    "midterm": 2,
+    "topic": "matrices",
+    "subtopic": "matrix-algebra",
+    "tags": [],
+    "source": {
+      "style": "Boyce",
+      "section": "7.3"
+    },
+    "difficulty": "Medium",
+    "minutes": 8,
+    "points": 3,
+    "question": "Find the complete real solution of $AX=b$ where $A=\\begin{bmatrix}1 & -2 & 3\\\\2 & 1 & -1\\\\4 & -3 & 5\\\\-1 & 2 & -3\\end{bmatrix}$ and $b=\\begin{bmatrix}13\\\\0\\\\26\\\\-13\\end{bmatrix}$.",
+    "hints": [
+      "Row-reduce the entire augmented matrix.",
+      "There are two pivot columns, so one coordinate is free."
+    ],
+    "answer": "$$X=\\begin{bmatrix}2 - \\frac{c}{5}\\\\\\frac{7 c}{5} - 1\\\\c + 3\\end{bmatrix}$$ Here $c$ is arbitrary.",
+    "steps": [
+      "Write the four rows of the augmented matrix $(A\\mid b)$.",
+      "Replace row 3 by row 3 minus twice row 1 and minus the original row 2. Add row 1 to row 4. The last two rows become zero. Then subtract twice row 1 from row 2.",
+      "Complete the reduction to $\\begin{bmatrix}1 & 0 & \\frac{1}{5} & \\frac{13}{5}\\\\0 & 1 & - \\frac{7}{5} & - \\frac{26}{5}\\\\0 & 0 & 0 & 0\\\\0 & 0 & 0 & 0\\end{bmatrix}$. If $X_3=3+c$, then $X_1=2-c/5$ and $X_2=-1+7c/5$."
+    ],
+    "verify": "Check the base solution against $b$ and verify that the direction vector lies in the null space.",
+    "mistakes": [
+      "Forcing the free variable to zero",
+      "Reducing the right-hand column separately"
+    ],
+    "prerequisites": [],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M004",
+    "title": "Augmented row contradiction",
+    "midterm": 2,
+    "topic": "matrices",
+    "subtopic": "matrix-algebra",
+    "tags": [],
+    "source": {
+      "style": "Boyce",
+      "section": "7.3"
+    },
+    "difficulty": "Medium",
+    "minutes": 5,
+    "points": 3,
+    "question": "Decide whether $AX=b$ is solvable for $A=\\begin{bmatrix}2 & -1 & 3\\\\1 & 4 & -2\\\\5 & 2 & 4\\end{bmatrix}$ and $b=\\begin{bmatrix}3\\\\5\\\\12\\end{bmatrix}$. Exhibit a decisive row operation.",
+    "hints": [
+      "Compare row 3 of $A$ with twice row 1 plus row 2.",
+      "Apply the same operation to the augmented right-hand column."
+    ],
+    "answer": "There is no solution. The augmented row reduction produces $0=1$.",
+    "steps": [
+      "For the coefficient columns, row 3 equals twice row 1 plus row 2.",
+      "The row operation $R_3\\leftarrow R_3-2R_1-R_2$ zeros those columns.",
+      "In the right-hand column it yields $12-2(3)-5=1$, which contradicts $0=1$."
+    ],
+    "verify": "Any candidate satisfying rows 1 and 2 would give 11 for the left side of row 3, whose required value is 12.",
+    "mistakes": [
+      "Using a coefficient row operation only on the left side",
+      "Interpreting a zero coefficient row as automatically redundant"
+    ],
+    "prerequisites": [],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M005",
+    "title": "Cofactors and basis coordinates",
+    "midterm": 2,
+    "topic": "matrices",
+    "subtopic": "matrix-algebra",
+    "tags": [],
+    "source": {
+      "style": "Boyce",
+      "section": "7.2"
+    },
+    "difficulty": "Hard",
+    "minutes": 9,
+    "points": 3,
+    "question": "The columns of $A=\\begin{bmatrix}3 & 2 & -1\\\\1 & -2 & 5\\\\4 & 1 & -2\\end{bmatrix}$ are candidates for a basis of $\\mathbb R^3$. Use cofactor expansion to test this and find the coordinates of $b=\\begin{bmatrix}1\\\\19\\\\1\\end{bmatrix}$ in that basis.",
+    "hints": [
+      "The first-row cofactor multipliers alternate plus, minus, plus.",
+      "The coordinate vector is a solution of $AX=b$."
+    ],
+    "answer": "The columns form a basis because $\\det A=32$. The coordinate vector is $\\begin{bmatrix}2\\\\-1\\\\3\\end{bmatrix}$.",
+    "steps": [
+      "Expand the determinant as $3(4-5)-2(-2-20)+(-1)(1+8)$ after forming the minors. This gives $\\det A=32$.",
+      "A nonzero determinant makes the column-coordinate system uniquely solvable.",
+      "Row reduction of the augmented system gives $\\begin{bmatrix}1 & 0 & 0 & 2\\\\0 & 1 & 0 & -1\\\\0 & 0 & 1 & 3\\end{bmatrix}$, hence $\\begin{bmatrix}2\\\\-1\\\\3\\end{bmatrix}$."
+    ],
+    "verify": "Multiply $AX$ and check it reproduces $b$ exactly.",
+    "mistakes": [
+      "Using plus for every cofactor",
+      "Treating the standard coordinates of $b$ as basis coordinates"
+    ],
+    "prerequisites": [],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M006",
+    "title": "Recover a relation between three vectors",
+    "midterm": 2,
+    "topic": "matrices",
+    "subtopic": "eigendata",
+    "tags": [],
+    "source": {
+      "style": "Boyce",
+      "section": "7.3"
+    },
+    "difficulty": "Medium",
+    "minutes": 5,
+    "points": 3,
+    "question": "Test the independence of $u=\\begin{bmatrix}2\\\\-3\\\\1\\end{bmatrix}$, $v=\\begin{bmatrix}1\\\\4\\\\-2\\end{bmatrix}$, and $w=\\begin{bmatrix}1\\\\-18\\\\8\\end{bmatrix}$. Give a relation and a basis for their span.",
+    "hints": [
+      "Use the vectors as columns.",
+      "Solve $\\alpha u+\\beta v=w$ using two coordinates, then check the third."
+    ],
+    "answer": "$-2u+3v+w=0$. The two vectors $u,v$ form a basis for the span.",
+    "steps": [
+      "The first two entries of $\\alpha u+\\beta v=w$ give $2\\alpha+\\beta=1$ and $-3\\alpha+4\\beta=-18$.",
+      "Their determinant is 11, so the equations give $\\alpha=2,\\ \\beta=-3$ uniquely.",
+      "The third entry agrees. The nonzero two-row minor also shows that $u,v$ are independent."
+    ],
+    "verify": "Check the relation in all three coordinates.",
+    "mistakes": [
+      "Declaring the first two vectors dependent because the full set is dependent"
+    ],
+    "prerequisites": [
+      "matrix-algebra"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M007",
+    "title": "Trace and determinant checks for two eigenvalues",
+    "midterm": 2,
+    "topic": "matrices",
+    "subtopic": "eigendata",
+    "tags": [],
+    "source": {
+      "style": "Boyce",
+      "section": "7.3"
+    },
+    "difficulty": "Medium",
+    "minutes": 5,
+    "points": 3,
+    "question": "For $A=\\begin{bmatrix}3 & -2\\\\-6 & 2\\end{bmatrix}$, find eigenvalues and one eigenvector for each. Verify the eigenvalue sum and product.",
+    "hints": [
+      "Use $p_A(\\lambda)=\\lambda^2-\\operatorname{tr}(A)\\lambda+\\det A$.",
+      "Use the first row of $A-\\lambda I$ to read each vector direction."
+    ],
+    "answer": "$\\lambda=-1$ with eigenvector $\\begin{bmatrix}1\\\\2\\end{bmatrix}$ and $\\lambda=6$ with eigenvector $\\begin{bmatrix}2\\\\-3\\end{bmatrix}$.",
+    "steps": [
+      "The trace is 5 and the determinant is $6-12=-6$.",
+      "The polynomial $\\lambda^2-5\\lambda-6$ factors as $(\\lambda+1)(\\lambda-6)$.",
+      "For $\\lambda=-1$, the first row gives $4x-2y=0$. For $\\lambda=6$ it gives $-3x-2y=0$. The second row agrees in each case."
+    ],
+    "verify": "Compute $Av$ for both vectors. Independently check $-1+6=5$ and $(-1)6=-6$.",
+    "mistakes": [
+      "Using the trace as the constant term",
+      "Negating only one diagonal term in $A-\\lambda I$"
+    ],
+    "prerequisites": [
+      "matrix-algebra"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M008",
+    "title": "Eigenvectors across a conjugate pair",
+    "midterm": 2,
+    "topic": "matrices",
+    "subtopic": "eigendata",
+    "tags": [],
+    "source": {
+      "style": "Boyce",
+      "section": "7.3"
+    },
+    "difficulty": "Medium",
+    "minutes": 7,
+    "points": 3,
+    "question": "Find the complex eigenvalues and eigenvectors of $A=\\begin{bmatrix}1 & 4\\\\-1 & 1\\end{bmatrix}$. Choose each vector with first entry 2.",
+    "hints": [
+      "The characteristic equation is $(\\lambda-1)^2=-4$.",
+      "For $1+2i$, solve $-2ix+4y=0$."
+    ],
+    "answer": "The eigenpairs are $1+2i$ with $\\begin{bmatrix}2\\\\i\\end{bmatrix}$ and $1-2i$ with $\\begin{bmatrix}2\\\\- i\\end{bmatrix}$.",
+    "steps": [
+      "Form $p_A(\\lambda)=(\\lambda-1)^2+4$ from the determinant.",
+      "For the upper root $1+2i$, the first row of $A-(1+2i)I$ gives $y=ix/2$. Choosing $x=2$ makes $y=i$.",
+      "Since $A$ is real, conjugating $Av=(1+2i)v$ gives the second pair."
+    ],
+    "verify": "Multiply by $A$ for the upper eigenpair, then conjugate that identity.",
+    "mistakes": [
+      "Losing the sign of $i^2$",
+      "Conjugating the eigenvalue without conjugating the vector"
+    ],
+    "prerequisites": [
+      "matrix-algebra"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M009",
+    "title": "Build and verify a generalized eigenvector",
+    "midterm": 2,
+    "topic": "matrices",
+    "subtopic": "eigendata",
+    "tags": [],
+    "source": {
+      "style": "Boyce",
+      "section": "7.3"
+    },
+    "difficulty": "Hard",
+    "minutes": 8,
+    "points": 3,
+    "question": "For $A=\\begin{bmatrix}0 & 4\\\\-1 & 4\\end{bmatrix}$, find its eigenvalue, a corresponding eigenvector beginning with 2, and a generalized eigenvector with second entry zero.",
+    "hints": [
+      "The characteristic polynomial is a perfect square.",
+      "Use $(A-\\lambda I)w=v$ to determine the first entry."
+    ],
+    "answer": "$\\lambda=2$, $v=\\begin{bmatrix}2\\\\1\\end{bmatrix}$, $w=\\begin{bmatrix}-1\\\\0\\end{bmatrix}$.",
+    "steps": [
+      "The trace is 4 and the determinant is 4, so the polynomial is $(\\lambda-2)^2$.",
+      "The first row of $A-2I$ requires $-2v_1+4v_2=0$. Setting $v_1=2$ gives $v_2=1$.",
+      "With $w_2=0$, the first row of $(A-2I)w=v$ gives $-2w_1=2$. The second row $-w_1=1$ agrees."
+    ],
+    "verify": "Check $(A-2I)v=0$ and $(A-2I)w=v$ independently.",
+    "mistakes": [
+      "Reusing the homogeneous kernel equation for $w$",
+      "Changing the scale of $v$ midway through solving for $w$"
+    ],
+    "prerequisites": [
+      "matrix-algebra"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M010",
+    "title": "Exact diagonalization of a three-dimensional matrix",
+    "midterm": 2,
+    "topic": "matrices",
+    "subtopic": "eigendata",
+    "tags": [],
+    "source": {
+      "style": "Boyce",
+      "section": "7.3"
+    },
+    "difficulty": "Hard",
+    "minutes": 10,
+    "points": 3,
+    "question": "Find a diagonalization $A=PDP^{-1}$ for $A=\\begin{bmatrix}2 & 0 & -2\\\\-1 & 3 & 1\\\\0 & 0 & -1\\end{bmatrix}$. Use the diagonal ordering $2,3,-1$.",
+    "hints": [
+      "Expand $p_A$ using its last row.",
+      "Keep the columns of $P$ in the same order as the diagonal entries of $D$."
+    ],
+    "answer": "$$P=\\begin{bmatrix}1 & 0 & 8\\\\1 & 1 & -1\\\\0 & 0 & 12\\end{bmatrix}$$ $$D=\\begin{bmatrix}2 & 0 & 0\\\\0 & 3 & 0\\\\0 & 0 & -1\\end{bmatrix}$$ ",
+    "steps": [
+      "Expanding along the last row gives $(\\lambda+1)(\\lambda-2)(\\lambda-3)$.",
+      "For $\\lambda=2$, the last row gives $z=0$ and the middle row gives $y=x$. For $\\lambda=3$, the equations require $x=z=0$.",
+      "For $\\lambda=-1$, the first equation gives $3x=2z$, and the second gives $-x+4y+z=0$. Choose $z=12$.",
+      "The three displayed eigenvectors are independent. Stack them in the requested order and use $AP=PD$."
+    ],
+    "verify": "Verify the column identities in $AP=PD$ and test $\\det P\\ne0$.",
+    "mistakes": [
+      "Mixing the eigenvalue order in $P$ and $D$",
+      "Assuming a zero last row removes every constraint"
+    ],
+    "prerequisites": [
+      "matrix-algebra"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M011",
+    "title": "Two real modes with a nonzero initial condition",
+    "midterm": 2,
+    "topic": "systems",
+    "subtopic": "distinct",
+    "tags": [],
+    "source": {
+      "style": "Zill",
+      "section": "8.2.1"
+    },
+    "difficulty": "Medium",
+    "minutes": 8,
+    "points": 4,
+    "question": "Solve the initial-value problem. $$\\begin{aligned}x' &=2 x - 2 y\\\\y' &=- 2 x - y\\end{aligned}$$  with $X(0)=\\begin{bmatrix}1\\\\4\\end{bmatrix}$. Work on all real $t$.",
+    "hints": [
+      "Factor the characteristic polynomial before choosing eigenvectors.",
+      "Use each eigenvector as the constant direction of a separate exponential mode. Use the initial condition to determine the coefficients."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}- \\frac{4 e^{3 t}}{5} + \\frac{9 e^{- 2 t}}{5}\\\\\\frac{2 e^{3 t}}{5} + \\frac{18 e^{- 2 t}}{5}\\end{bmatrix}$$ ",
+    "steps": [
+      "The characteristic polynomial is $p_A(\\lambda)=\\lambda^{2} - \\lambda - 6$. In fact $p_A(\\lambda)=\\left(\\lambda - 3\\right) \\left(\\lambda + 2\\right)$, so the eigenvalues are $-2$, $3$.",
+      "For each eigenvalue, row-reduce $A-\\lambda I$ and take a nonzero kernel vector. In the same order these are $v_1=\\begin{bmatrix}1\\\\2\\end{bmatrix}$, $v_2=\\begin{bmatrix}2\\\\-1\\end{bmatrix}$.",
+      "Multiply each eigenvector by its exponential mode. The mode columns are $X_1(t)=\\begin{bmatrix}e^{- 2 t}\\\\2 e^{- 2 t}\\end{bmatrix}$, $X_2(t)=\\begin{bmatrix}2 e^{3 t}\\\\- e^{3 t}\\end{bmatrix}$. Distinct eigenvalues give independent columns.",
+      "Impose the initial condition by solving $\\Phi(0)c=\\begin{bmatrix}1\\\\4\\end{bmatrix}$. The constant vector is $\\begin{bmatrix}\\frac{9}{5}\\\\- \\frac{2}{5}\\end{bmatrix}$."
+    ],
+    "verify": "Check each mode satisfies $X_j'=AX_j$. The nonzero determinant is $- 5 e^{t}$. Substitute the initial time in the reported solution.",
+    "mistakes": [
+      "Pairing an eigenvector with the wrong eigenvalue",
+      "Solving for initial constants in component order rather than mode order"
+    ],
+    "prerequisites": [
+      "eigendata",
+      "system-theory"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M012",
+    "title": "Three distinct real eigenvalues",
+    "midterm": 2,
+    "topic": "systems",
+    "subtopic": "distinct",
+    "tags": [],
+    "source": {
+      "style": "Zill",
+      "section": "8.2.1"
+    },
+    "difficulty": "Hard",
+    "minutes": 12,
+    "points": 4,
+    "question": "Find the general solution. $$X'=\\begin{bmatrix}-1 & 3 & -3\\\\0 & 2 & 2\\\\0 & 0 & 4\\end{bmatrix}X$$  Work on all real $t$.",
+    "hints": [
+      "Factor the characteristic polynomial before choosing eigenvectors.",
+      "Use each eigenvector as the constant direction of a separate exponential mode."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}c_{1} e^{- t} + c_{2} e^{2 t}\\\\c_{2} e^{2 t} + c_{3} e^{4 t}\\\\c_{3} e^{4 t}\\end{bmatrix}$$  The constants are arbitrary.",
+    "steps": [
+      "The characteristic polynomial is $p_A(\\lambda)=\\lambda^{3} - 5 \\lambda^{2} + 2 \\lambda + 8$. In fact $p_A(\\lambda)=\\left(\\lambda - 4\\right) \\left(\\lambda - 2\\right) \\left(\\lambda + 1\\right)$, so the eigenvalues are $-1$, $2$, $4$.",
+      "For each eigenvalue, row-reduce $A-\\lambda I$ and take a nonzero kernel vector. In the same order these are $v_1=\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}$, $v_2=\\begin{bmatrix}1\\\\1\\\\0\\end{bmatrix}$, $v_3=\\begin{bmatrix}0\\\\1\\\\1\\end{bmatrix}$.",
+      "Multiply each eigenvector by its exponential mode. The mode columns are $X_1(t)=\\begin{bmatrix}e^{- t}\\\\0\\\\0\\end{bmatrix}$, $X_2(t)=\\begin{bmatrix}e^{2 t}\\\\e^{2 t}\\\\0\\end{bmatrix}$, $X_3(t)=\\begin{bmatrix}0\\\\e^{4 t}\\\\e^{4 t}\\end{bmatrix}$. Distinct eigenvalues give independent columns."
+    ],
+    "verify": "Check each mode satisfies $X_j'=AX_j$. The nonzero determinant is $e^{5 t}$.",
+    "mistakes": [
+      "Pairing an eigenvector with the wrong eigenvalue",
+      "Solving for initial constants in component order rather than mode order"
+    ],
+    "prerequisites": [
+      "eigendata",
+      "system-theory"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M013",
+    "title": "An initial condition away from the origin",
+    "midterm": 2,
+    "topic": "systems",
+    "subtopic": "distinct",
+    "tags": [],
+    "source": {
+      "style": "Zill",
+      "section": "8.2.1"
+    },
+    "difficulty": "Medium",
+    "minutes": 8,
+    "points": 4,
+    "question": "Solve the initial-value problem. $$X'=\\begin{bmatrix}2 & -3\\\\0 & -1\\end{bmatrix}X$$  with $X(1)=\\begin{bmatrix}3\\\\2\\end{bmatrix}$. Work on all real $t$.",
+    "hints": [
+      "Factor the characteristic polynomial before choosing eigenvectors.",
+      "Use each eigenvector as the constant direction of a separate exponential mode. Use the initial condition to determine the coefficients."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}\\frac{e^{2 t}}{e^{2}} + 2 e e^{- t}\\\\2 e e^{- t}\\end{bmatrix}$$ ",
+    "steps": [
+      "The characteristic polynomial is $p_A(\\lambda)=\\lambda^{2} - \\lambda - 2$. In fact $p_A(\\lambda)=\\left(\\lambda - 2\\right) \\left(\\lambda + 1\\right)$, so the eigenvalues are $-1$, $2$.",
+      "For each eigenvalue, row-reduce $A-\\lambda I$ and take a nonzero kernel vector. In the same order these are $v_1=\\begin{bmatrix}1\\\\1\\end{bmatrix}$, $v_2=\\begin{bmatrix}1\\\\0\\end{bmatrix}$.",
+      "Multiply each eigenvector by its exponential mode. The mode columns are $X_1(t)=\\begin{bmatrix}e^{- t}\\\\e^{- t}\\end{bmatrix}$, $X_2(t)=\\begin{bmatrix}e^{2 t}\\\\0\\end{bmatrix}$. Distinct eigenvalues give independent columns.",
+      "Impose the initial condition by solving $\\Phi(1)c=\\begin{bmatrix}3\\\\2\\end{bmatrix}$. The constant vector is $\\begin{bmatrix}2 e\\\\e^{-2}\\end{bmatrix}$."
+    ],
+    "verify": "Check each mode satisfies $X_j'=AX_j$. The nonzero determinant is $- e^{t}$. Substitute the initial time in the reported solution.",
+    "mistakes": [
+      "Pairing an eigenvector with the wrong eigenvalue",
+      "Solving for initial constants in component order rather than mode order"
+    ],
+    "prerequisites": [
+      "eigendata",
+      "system-theory"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M014",
+    "title": "A constant mode and an exponentially growing mode",
+    "midterm": 2,
+    "topic": "systems",
+    "subtopic": "distinct",
+    "tags": [],
+    "source": {
+      "style": "Zill",
+      "section": "8.2.1"
+    },
+    "difficulty": "Medium",
+    "minutes": 8,
+    "points": 4,
+    "question": "Find the general solution. $$\\begin{aligned}x' &=2 x + y\\\\y' &=6 x + 3 y\\end{aligned}$$  Work on all real $t$. Describe the behavior as $t\\to\\infty$.",
+    "hints": [
+      "Factor the characteristic polynomial before choosing eigenvectors.",
+      "Use each eigenvector as the constant direction of a separate exponential mode."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}c_{1} + c_{2} e^{5 t}\\\\- 2 c_{1} + 3 c_{2} e^{5 t}\\end{bmatrix}$$  The constants are arbitrary. Solutions on the zero-eigenvalue line are constant. Every solution with a nonzero growing-mode coefficient is unbounded.",
+    "steps": [
+      "The characteristic polynomial is $p_A(\\lambda)=\\lambda^{2} - 5 \\lambda$. In fact $p_A(\\lambda)=\\lambda \\left(\\lambda - 5\\right)$, so the eigenvalues are $0$, $5$.",
+      "For each eigenvalue, row-reduce $A-\\lambda I$ and take a nonzero kernel vector. In the same order these are $v_1=\\begin{bmatrix}1\\\\-2\\end{bmatrix}$, $v_2=\\begin{bmatrix}1\\\\3\\end{bmatrix}$.",
+      "Multiply each eigenvector by its exponential mode. The mode columns are $X_1(t)=\\begin{bmatrix}1\\\\-2\\end{bmatrix}$, $X_2(t)=\\begin{bmatrix}e^{5 t}\\\\3 e^{5 t}\\end{bmatrix}$. Distinct eigenvalues give independent columns.",
+      "Compare the rates of the exponential modes. Solutions on the zero-eigenvalue line are constant. Every solution with a nonzero growing-mode coefficient is unbounded."
+    ],
+    "verify": "Check each mode satisfies $X_j'=AX_j$. The nonzero determinant is $5 e^{5 t}$.",
+    "mistakes": [
+      "Pairing an eigenvector with the wrong eigenvalue",
+      "Solving for initial constants in component order rather than mode order"
+    ],
+    "prerequisites": [
+      "eigendata",
+      "system-theory"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M015",
+    "title": "A saddle with a decaying initial trajectory",
+    "midterm": 2,
+    "topic": "systems",
+    "subtopic": "distinct",
+    "tags": [
+      "eigendata",
+      "system-theory"
+    ],
+    "source": {
+      "style": "Zill",
+      "section": "8.2.1"
+    },
+    "difficulty": "Mixed",
+    "minutes": 8,
+    "points": 4,
+    "question": "Solve the initial-value problem. $$X'=\\begin{bmatrix}7 & -10\\\\5 & -8\\end{bmatrix}X$$  with $X(0)=\\begin{bmatrix}3\\\\3\\end{bmatrix}$. Work on all real $t$. Describe the behavior as $t\\to\\infty$.",
+    "hints": [
+      "Factor the characteristic polynomial before choosing eigenvectors.",
+      "Use each eigenvector as the constant direction of a separate exponential mode. Use the initial condition to determine the coefficients."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}3 e^{- 3 t}\\\\3 e^{- 3 t}\\end{bmatrix}$$  This initial condition lies on the decaying eigendirection, so its solution tends to zero.",
+    "steps": [
+      "The characteristic polynomial is $p_A(\\lambda)=\\lambda^{2} + \\lambda - 6$. In fact $p_A(\\lambda)=\\left(\\lambda - 2\\right) \\left(\\lambda + 3\\right)$, so the eigenvalues are $-3$, $2$.",
+      "For each eigenvalue, row-reduce $A-\\lambda I$ and take a nonzero kernel vector. In the same order these are $v_1=\\begin{bmatrix}1\\\\1\\end{bmatrix}$, $v_2=\\begin{bmatrix}2\\\\1\\end{bmatrix}$.",
+      "Multiply each eigenvector by its exponential mode. The mode columns are $X_1(t)=\\begin{bmatrix}e^{- 3 t}\\\\e^{- 3 t}\\end{bmatrix}$, $X_2(t)=\\begin{bmatrix}2 e^{2 t}\\\\e^{2 t}\\end{bmatrix}$. Distinct eigenvalues give independent columns.",
+      "Impose the initial condition by solving $\\Phi(0)c=\\begin{bmatrix}3\\\\3\\end{bmatrix}$. The constant vector is $\\begin{bmatrix}3\\\\0\\end{bmatrix}$.",
+      "Compare the rates of the exponential modes. This initial condition lies on the decaying eigendirection, so its solution tends to zero."
+    ],
+    "verify": "Check each mode satisfies $X_j'=AX_j$. The nonzero determinant is $- e^{- t}$. Substitute the initial time in the reported solution.",
+    "mistakes": [
+      "Pairing an eigenvector with the wrong eigenvalue",
+      "Solving for initial constants in component order rather than mode order"
+    ],
+    "prerequisites": [
+      "eigendata",
+      "system-theory"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M016",
+    "title": "Two decay rates in a real system",
+    "midterm": 2,
+    "topic": "systems",
+    "subtopic": "distinct",
+    "tags": [],
+    "source": {
+      "style": "Boyce",
+      "section": "7.5"
+    },
+    "difficulty": "Medium",
+    "minutes": 8,
+    "points": 4,
+    "question": "Find the general solution. $$X'=\\begin{bmatrix}- \\frac{11}{3} & - \\frac{8}{3}\\\\- \\frac{4}{3} & - \\frac{7}{3}\\end{bmatrix}X$$  Work on all real $t$. Describe the behavior as $t\\to\\infty$.",
+    "hints": [
+      "Factor the characteristic polynomial before choosing eigenvectors.",
+      "Use each eigenvector as the constant direction of a separate exponential mode."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}2 c_{1} e^{- 5 t} - c_{2} e^{- t}\\\\c_{1} e^{- 5 t} + c_{2} e^{- t}\\end{bmatrix}$$  The constants are arbitrary. All solutions tend to zero. The $e^{-t}$ mode dominates when its coefficient is nonzero.",
+    "steps": [
+      "The characteristic polynomial is $p_A(\\lambda)=\\lambda^{2} + 6 \\lambda + 5$. In fact $p_A(\\lambda)=\\left(\\lambda + 1\\right) \\left(\\lambda + 5\\right)$, so the eigenvalues are $-5$, $-1$.",
+      "For each eigenvalue, row-reduce $A-\\lambda I$ and take a nonzero kernel vector. In the same order these are $v_1=\\begin{bmatrix}2\\\\1\\end{bmatrix}$, $v_2=\\begin{bmatrix}-1\\\\1\\end{bmatrix}$.",
+      "Multiply each eigenvector by its exponential mode. The mode columns are $X_1(t)=\\begin{bmatrix}2 e^{- 5 t}\\\\e^{- 5 t}\\end{bmatrix}$, $X_2(t)=\\begin{bmatrix}- e^{- t}\\\\e^{- t}\\end{bmatrix}$. Distinct eigenvalues give independent columns.",
+      "Compare the rates of the exponential modes. All solutions tend to zero. The $e^{-t}$ mode dominates when its coefficient is nonzero."
+    ],
+    "verify": "Check each mode satisfies $X_j'=AX_j$. The nonzero determinant is $3 e^{- 6 t}$.",
+    "mistakes": [
+      "Pairing an eigenvector with the wrong eigenvalue",
+      "Solving for initial constants in component order rather than mode order"
+    ],
+    "prerequisites": [
+      "eigendata",
+      "system-theory"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M017",
+    "title": "A real system with an equilibrium direction",
+    "midterm": 2,
+    "topic": "systems",
+    "subtopic": "distinct",
+    "tags": [],
+    "source": {
+      "style": "Zill",
+      "section": "8.2.1"
+    },
+    "difficulty": "Hard",
+    "minutes": 12,
+    "points": 4,
+    "question": "Solve the initial-value problem. $$\\begin{aligned}x' &=x - 3 y + 3 z\\\\y' &=- 2 y + 2 z\\\\z' &=0\\end{aligned}$$  with $X(0)=\\begin{bmatrix}0\\\\2\\\\1\\end{bmatrix}$. Work on all real $t$.",
+    "hints": [
+      "Factor the characteristic polynomial before choosing eigenvectors.",
+      "Use each eigenvector as the constant direction of a separate exponential mode. Use the initial condition to determine the coefficients."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}- e^{t} + e^{- 2 t}\\\\1 + e^{- 2 t}\\\\1\\end{bmatrix}$$ ",
+    "steps": [
+      "The characteristic polynomial is $p_A(\\lambda)=\\lambda^{3} + \\lambda^{2} - 2 \\lambda$. In fact $p_A(\\lambda)=\\lambda \\left(\\lambda - 1\\right) \\left(\\lambda + 2\\right)$, so the eigenvalues are $-2$, $0$, $1$.",
+      "For each eigenvalue, row-reduce $A-\\lambda I$ and take a nonzero kernel vector. In the same order these are $v_1=\\begin{bmatrix}1\\\\1\\\\0\\end{bmatrix}$, $v_2=\\begin{bmatrix}0\\\\1\\\\1\\end{bmatrix}$, $v_3=\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}$.",
+      "Multiply each eigenvector by its exponential mode. The mode columns are $X_1(t)=\\begin{bmatrix}e^{- 2 t}\\\\e^{- 2 t}\\\\0\\end{bmatrix}$, $X_2(t)=\\begin{bmatrix}0\\\\1\\\\1\\end{bmatrix}$, $X_3(t)=\\begin{bmatrix}e^{t}\\\\0\\\\0\\end{bmatrix}$. Distinct eigenvalues give independent columns.",
+      "Impose the initial condition by solving $\\Phi(0)c=\\begin{bmatrix}0\\\\2\\\\1\\end{bmatrix}$. The constant vector is $\\begin{bmatrix}1\\\\1\\\\-1\\end{bmatrix}$."
+    ],
+    "verify": "Check each mode satisfies $X_j'=AX_j$. The nonzero determinant is $e^{- t}$. Substitute the initial time in the reported solution.",
+    "mistakes": [
+      "Pairing an eigenvector with the wrong eigenvalue",
+      "Solving for initial constants in component order rather than mode order"
+    ],
+    "prerequisites": [
+      "eigendata",
+      "system-theory"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M018",
+    "title": "Two growing real modes",
+    "midterm": 2,
+    "topic": "systems",
+    "subtopic": "distinct",
+    "tags": [],
+    "source": {
+      "style": "Boyce",
+      "section": "7.5"
+    },
+    "difficulty": "Medium",
+    "minutes": 8,
+    "points": 4,
+    "question": "Find the general solution. $$X'=\\begin{bmatrix}1 & 0\\\\-9 & 4\\end{bmatrix}X$$  Work on all real $t$. Describe the behavior as $t\\to\\infty$.",
+    "hints": [
+      "Factor the characteristic polynomial before choosing eigenvectors.",
+      "Use each eigenvector as the constant direction of a separate exponential mode."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}c_{1} e^{t}\\\\3 c_{1} e^{t} + c_{2} e^{4 t}\\end{bmatrix}$$  The constants are arbitrary. Every nonzero solution grows without bound. The $e^{4t}$ direction dominates unless its coefficient is zero.",
+    "steps": [
+      "The characteristic polynomial is $p_A(\\lambda)=\\lambda^{2} - 5 \\lambda + 4$. In fact $p_A(\\lambda)=\\left(\\lambda - 4\\right) \\left(\\lambda - 1\\right)$, so the eigenvalues are $1$, $4$.",
+      "For each eigenvalue, row-reduce $A-\\lambda I$ and take a nonzero kernel vector. In the same order these are $v_1=\\begin{bmatrix}1\\\\3\\end{bmatrix}$, $v_2=\\begin{bmatrix}0\\\\1\\end{bmatrix}$.",
+      "Multiply each eigenvector by its exponential mode. The mode columns are $X_1(t)=\\begin{bmatrix}e^{t}\\\\3 e^{t}\\end{bmatrix}$, $X_2(t)=\\begin{bmatrix}0\\\\e^{4 t}\\end{bmatrix}$. Distinct eigenvalues give independent columns.",
+      "Compare the rates of the exponential modes. Every nonzero solution grows without bound. The $e^{4t}$ direction dominates unless its coefficient is zero."
+    ],
+    "verify": "Check each mode satisfies $X_j'=AX_j$. The nonzero determinant is $e^{5 t}$.",
+    "mistakes": [
+      "Pairing an eigenvector with the wrong eigenvalue",
+      "Solving for initial constants in component order rather than mode order"
+    ],
+    "prerequisites": [
+      "eigendata",
+      "system-theory"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M019",
+    "title": "Real basis of a damped rotation",
+    "midterm": 2,
+    "topic": "systems",
+    "subtopic": "complex",
+    "tags": [],
+    "source": {
+      "style": "Zill",
+      "section": "8.2.3"
+    },
+    "difficulty": "Medium",
+    "minutes": 9,
+    "points": 4,
+    "question": "Find the general real-valued solution. $$\\begin{aligned}x' &=- 5 x + 6 y\\\\y' &=- 3 x + y\\end{aligned}$$  Work on all real $t$.",
+    "hints": [
+      "A real matrix has conjugate eigenvalues.",
+      "Write the upper eigenvector as $p+iq$ and distribute $\\cos bt+i\\sin bt$ carefully."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}c_{1} \\left(- \\sin{\\left(3 t \\right)} + \\cos{\\left(3 t \\right)}\\right) e^{- 2 t} + c_{2} \\left(\\sin{\\left(3 t \\right)} + \\cos{\\left(3 t \\right)}\\right) e^{- 2 t}\\\\- c_{1} e^{- 2 t} \\sin{\\left(3 t \\right)} + c_{2} e^{- 2 t} \\cos{\\left(3 t \\right)}\\end{bmatrix}$$  The constants are arbitrary.",
+    "steps": [
+      "The characteristic polynomial is $p_A(\\lambda)=\\lambda^{2} + 4 \\lambda + 13$. A real factorization is $\\left(\\lambda + 2\\right)^{2} + 9$.",
+      "For the upper-half-plane root $-2 + 3 i$, solve $(A-\\lambda I)v=0$. A choice is $\\begin{bmatrix}1 + i\\\\i\\end{bmatrix}$, with real part $\\begin{bmatrix}1\\\\0\\end{bmatrix}$ and imaginary part $\\begin{bmatrix}1\\\\1\\end{bmatrix}$.",
+      "Take the real and imaginary parts of $e^{(a+bi)t}(p+iq)$. The resulting columns are $e^{at}(p\\cos bt-q\\sin bt)$ and $e^{at}(p\\sin bt+q\\cos bt)$. The mode columns are $X_1(t)=\\begin{bmatrix}\\left(- \\sin{\\left(3 t \\right)} + \\cos{\\left(3 t \\right)}\\right) e^{- 2 t}\\\\- e^{- 2 t} \\sin{\\left(3 t \\right)}\\end{bmatrix}$, $X_2(t)=\\begin{bmatrix}\\left(\\sin{\\left(3 t \\right)} + \\cos{\\left(3 t \\right)}\\right) e^{- 2 t}\\\\e^{- 2 t} \\cos{\\left(3 t \\right)}\\end{bmatrix}$."
+    ],
+    "verify": "Check each mode satisfies $X_j'=AX_j$. The nonzero determinant is $e^{- 4 t}$.",
+    "mistakes": [
+      "Dropping the minus sign in the real part",
+      "Taking the imaginary part of the eigenvalue as a growth rate"
+    ],
+    "prerequisites": [
+      "eigendata",
+      "system-theory"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M020",
+    "title": "A rotation with a prescribed initial state",
+    "midterm": 2,
+    "topic": "systems",
+    "subtopic": "complex",
+    "tags": [],
+    "source": {
+      "style": "Zill",
+      "section": "8.2.3"
+    },
+    "difficulty": "Medium",
+    "minutes": 9,
+    "points": 4,
+    "question": "Solve the initial-value problem using real-valued modes. $$X'=\\begin{bmatrix}0 & 4\\\\-1 & 0\\end{bmatrix}X$$  with $X(0)=\\begin{bmatrix}-1\\\\3\\end{bmatrix}$. Work on all real $t$.",
+    "hints": [
+      "A real matrix has conjugate eigenvalues.",
+      "Write the upper eigenvector as $p+iq$ and distribute $\\cos bt+i\\sin bt$ carefully."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}6 \\sin{\\left(2 t \\right)} - \\cos{\\left(2 t \\right)}\\\\\\frac{\\sin{\\left(2 t \\right)}}{2} + 3 \\cos{\\left(2 t \\right)}\\end{bmatrix}$$ ",
+    "steps": [
+      "The characteristic polynomial is $p_A(\\lambda)=\\lambda^{2} + 4$. A real factorization is $\\lambda^{2} + 4$.",
+      "For the upper-half-plane root $2 i$, solve $(A-\\lambda I)v=0$. A choice is $\\begin{bmatrix}2\\\\i\\end{bmatrix}$, with real part $\\begin{bmatrix}2\\\\0\\end{bmatrix}$ and imaginary part $\\begin{bmatrix}0\\\\1\\end{bmatrix}$.",
+      "Take the real and imaginary parts of $e^{(a+bi)t}(p+iq)$. The resulting columns are $e^{at}(p\\cos bt-q\\sin bt)$ and $e^{at}(p\\sin bt+q\\cos bt)$. The mode columns are $X_1(t)=\\begin{bmatrix}2 \\cos{\\left(2 t \\right)}\\\\- \\sin{\\left(2 t \\right)}\\end{bmatrix}$, $X_2(t)=\\begin{bmatrix}2 \\sin{\\left(2 t \\right)}\\\\\\cos{\\left(2 t \\right)}\\end{bmatrix}$.",
+      "Impose the initial condition by solving $\\Phi(0)c=\\begin{bmatrix}-1\\\\3\\end{bmatrix}$. The constant vector is $\\begin{bmatrix}- \\frac{1}{2}\\\\3\\end{bmatrix}$."
+    ],
+    "verify": "Check each mode satisfies $X_j'=AX_j$. The nonzero determinant is $2$. Substitute the initial time in the reported solution.",
+    "mistakes": [
+      "Dropping the minus sign in the real part",
+      "Taking the imaginary part of the eigenvalue as a growth rate"
+    ],
+    "prerequisites": [
+      "eigendata",
+      "system-theory"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M021",
+    "title": "A real mode beside a conjugate pair",
+    "midterm": 2,
+    "topic": "systems",
+    "subtopic": "complex",
+    "tags": [
+      "eigendata",
+      "distinct"
+    ],
+    "source": {
+      "style": "Zill",
+      "section": "8.2.3"
+    },
+    "difficulty": "Mixed",
+    "minutes": 13,
+    "points": 4,
+    "question": "Find the general real-valued solution. $$X'=\\begin{bmatrix}1 & 2 & -1\\\\-2 & 1 & 5\\\\0 & 0 & -2\\end{bmatrix}X$$  Work on all real $t$.",
+    "hints": [
+      "A real matrix has conjugate eigenvalues.",
+      "Write the upper eigenvector as $p+iq$ and distribute $\\cos bt+i\\sin bt$ carefully."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}c_{1} e^{t} \\cos{\\left(2 t \\right)} + c_{2} e^{t} \\sin{\\left(2 t \\right)} + c_{3} e^{- 2 t}\\\\- c_{1} e^{t} \\sin{\\left(2 t \\right)} + c_{2} e^{t} \\cos{\\left(2 t \\right)} - c_{3} e^{- 2 t}\\\\c_{3} e^{- 2 t}\\end{bmatrix}$$  The constants are arbitrary.",
+    "steps": [
+      "The characteristic polynomial is $p_A(\\lambda)=\\lambda^{3} + \\lambda + 10$. A real factorization is $\\left(\\lambda + 2\\right) \\left(\\left(\\lambda - 1\\right)^{2} + 4\\right)$.",
+      "For the upper-half-plane root $1 + 2 i$, solve $(A-\\lambda I)v=0$. A choice is $\\begin{bmatrix}1\\\\i\\\\0\\end{bmatrix}$, with real part $\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}$ and imaginary part $\\begin{bmatrix}0\\\\1\\\\0\\end{bmatrix}$. The real root $-2$ has eigenvector $\\begin{bmatrix}1\\\\-1\\\\1\\end{bmatrix}$.",
+      "Take the real and imaginary parts of $e^{(a+bi)t}(p+iq)$. The resulting columns are $e^{at}(p\\cos bt-q\\sin bt)$ and $e^{at}(p\\sin bt+q\\cos bt)$. The mode columns are $X_1(t)=\\begin{bmatrix}e^{t} \\cos{\\left(2 t \\right)}\\\\- e^{t} \\sin{\\left(2 t \\right)}\\\\0\\end{bmatrix}$, $X_2(t)=\\begin{bmatrix}e^{t} \\sin{\\left(2 t \\right)}\\\\e^{t} \\cos{\\left(2 t \\right)}\\\\0\\end{bmatrix}$, $X_3(t)=\\begin{bmatrix}e^{- 2 t}\\\\- e^{- 2 t}\\\\e^{- 2 t}\\end{bmatrix}$."
+    ],
+    "verify": "Check each mode satisfies $X_j'=AX_j$. The nonzero determinant is $1$.",
+    "mistakes": [
+      "Dropping the minus sign in the real part",
+      "Taking the imaginary part of the eigenvalue as a growth rate"
+    ],
+    "prerequisites": [
+      "eigendata",
+      "system-theory"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M022",
+    "title": "Complex pair and an initial state at a nonzero time",
+    "midterm": 2,
+    "topic": "systems",
+    "subtopic": "complex",
+    "tags": [],
+    "source": {
+      "style": "Zill",
+      "section": "8.2.3"
+    },
+    "difficulty": "Hard",
+    "minutes": 9,
+    "points": 4,
+    "question": "Solve the initial-value problem using real-valued modes. $$X'=\\begin{bmatrix}-1 & 1\\\\-1 & -1\\end{bmatrix}X$$  with $X(\\frac{\\pi}{2})=\\begin{bmatrix}2\\\\-1\\end{bmatrix}$. Work on all real $t$.",
+    "hints": [
+      "A real matrix has conjugate eigenvalues.",
+      "Write the upper eigenvector as $p+iq$ and distribute $\\cos bt+i\\sin bt$ carefully."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}\\frac{\\left(\\sin{\\left(t \\right)} - \\cos{\\left(t \\right)}\\right) e^{\\frac{\\pi}{2}} e^{- t}}{2} + \\frac{3 \\left(\\sin{\\left(t \\right)} + \\cos{\\left(t \\right)}\\right) e^{\\frac{\\pi}{2}} e^{- t}}{2}\\\\\\frac{3 \\left(- \\sin{\\left(t \\right)} + \\cos{\\left(t \\right)}\\right) e^{\\frac{\\pi}{2}} e^{- t}}{2} + \\frac{\\left(\\sin{\\left(t \\right)} + \\cos{\\left(t \\right)}\\right) e^{\\frac{\\pi}{2}} e^{- t}}{2}\\end{bmatrix}$$ ",
+    "steps": [
+      "The characteristic polynomial is $p_A(\\lambda)=\\lambda^{2} + 2 \\lambda + 2$. A real factorization is $\\left(\\lambda + 1\\right)^{2} + 1$.",
+      "For the upper-half-plane root $-1 + i$, solve $(A-\\lambda I)v=0$. A choice is $\\begin{bmatrix}1 - i\\\\1 + i\\end{bmatrix}$, with real part $\\begin{bmatrix}1\\\\1\\end{bmatrix}$ and imaginary part $\\begin{bmatrix}-1\\\\1\\end{bmatrix}$.",
+      "Take the real and imaginary parts of $e^{(a+bi)t}(p+iq)$. The resulting columns are $e^{at}(p\\cos bt-q\\sin bt)$ and $e^{at}(p\\sin bt+q\\cos bt)$. The mode columns are $X_1(t)=\\begin{bmatrix}\\left(\\sin{\\left(t \\right)} + \\cos{\\left(t \\right)}\\right) e^{- t}\\\\\\left(- \\sin{\\left(t \\right)} + \\cos{\\left(t \\right)}\\right) e^{- t}\\end{bmatrix}$, $X_2(t)=\\begin{bmatrix}\\left(\\sin{\\left(t \\right)} - \\cos{\\left(t \\right)}\\right) e^{- t}\\\\\\left(\\sin{\\left(t \\right)} + \\cos{\\left(t \\right)}\\right) e^{- t}\\end{bmatrix}$.",
+      "Impose the initial condition by solving $\\Phi(\\frac{\\pi}{2})c=\\begin{bmatrix}2\\\\-1\\end{bmatrix}$. The constant vector is $\\begin{bmatrix}\\frac{3 e^{\\frac{\\pi}{2}}}{2}\\\\\\frac{e^{\\frac{\\pi}{2}}}{2}\\end{bmatrix}$."
+    ],
+    "verify": "Check each mode satisfies $X_j'=AX_j$. The nonzero determinant is $2 e^{- 2 t}$. Substitute the initial time in the reported solution.",
+    "mistakes": [
+      "Dropping the minus sign in the real part",
+      "Taking the imaginary part of the eigenvalue as a growth rate"
+    ],
+    "prerequisites": [
+      "eigendata",
+      "system-theory"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M023",
+    "title": "Signed off-diagonal entries in an oscillatory IVP",
+    "midterm": 2,
+    "topic": "systems",
+    "subtopic": "complex",
+    "tags": [],
+    "source": {
+      "style": "Zill",
+      "section": "8.2.3"
+    },
+    "difficulty": "Hard",
+    "minutes": 9,
+    "points": 4,
+    "question": "Solve the initial-value problem using real-valued modes. $$\\begin{aligned}x' &=5 x - 5 y\\\\y' &=2 x - y\\end{aligned}$$  with $X(0)=\\begin{bmatrix}1\\\\-2\\end{bmatrix}$. Work on all real $t$.",
+    "hints": [
+      "A real matrix has conjugate eigenvalues.",
+      "Write the upper eigenvector as $p+iq$ and distribute $\\cos bt+i\\sin bt$ carefully."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}- 5 \\left(- 2 \\sin{\\left(t \\right)} + \\cos{\\left(t \\right)}\\right) e^{2 t} + 3 \\left(\\sin{\\left(t \\right)} + 2 \\cos{\\left(t \\right)}\\right) e^{2 t}\\\\- 5 \\left(- \\sin{\\left(t \\right)} + \\cos{\\left(t \\right)}\\right) e^{2 t} + 3 \\left(\\sin{\\left(t \\right)} + \\cos{\\left(t \\right)}\\right) e^{2 t}\\end{bmatrix}$$ ",
+    "steps": [
+      "The characteristic polynomial is $p_A(\\lambda)=\\lambda^{2} - 4 \\lambda + 5$. A real factorization is $\\left(\\lambda - 2\\right)^{2} + 1$.",
+      "For the upper-half-plane root $2 + i$, solve $(A-\\lambda I)v=0$. A choice is $\\begin{bmatrix}1 + 2 i\\\\1 + i\\end{bmatrix}$, with real part $\\begin{bmatrix}1\\\\1\\end{bmatrix}$ and imaginary part $\\begin{bmatrix}2\\\\1\\end{bmatrix}$.",
+      "Take the real and imaginary parts of $e^{(a+bi)t}(p+iq)$. The resulting columns are $e^{at}(p\\cos bt-q\\sin bt)$ and $e^{at}(p\\sin bt+q\\cos bt)$. The mode columns are $X_1(t)=\\begin{bmatrix}\\left(- 2 \\sin{\\left(t \\right)} + \\cos{\\left(t \\right)}\\right) e^{2 t}\\\\\\left(- \\sin{\\left(t \\right)} + \\cos{\\left(t \\right)}\\right) e^{2 t}\\end{bmatrix}$, $X_2(t)=\\begin{bmatrix}\\left(\\sin{\\left(t \\right)} + 2 \\cos{\\left(t \\right)}\\right) e^{2 t}\\\\\\left(\\sin{\\left(t \\right)} + \\cos{\\left(t \\right)}\\right) e^{2 t}\\end{bmatrix}$.",
+      "Impose the initial condition by solving $\\Phi(0)c=\\begin{bmatrix}1\\\\-2\\end{bmatrix}$. The constant vector is $\\begin{bmatrix}-5\\\\3\\end{bmatrix}$."
+    ],
+    "verify": "Check each mode satisfies $X_j'=AX_j$. The nonzero determinant is $- e^{4 t}$. Substitute the initial time in the reported solution.",
+    "mistakes": [
+      "Dropping the minus sign in the real part",
+      "Taking the imaginary part of the eigenvalue as a growth rate"
+    ],
+    "prerequisites": [
+      "eigendata",
+      "system-theory"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M024",
+    "title": "Separate bounded and unbounded modes",
+    "midterm": 2,
+    "topic": "systems",
+    "subtopic": "complex",
+    "tags": [
+      "eigendata",
+      "distinct"
+    ],
+    "source": {
+      "style": "Boyce",
+      "section": "7.6"
+    },
+    "difficulty": "Mixed",
+    "minutes": 13,
+    "points": 4,
+    "question": "Find the general real-valued solution. $$X'=\\begin{bmatrix}3 & -6 & 6\\\\3 & -3 & 5\\\\0 & 0 & 2\\end{bmatrix}X$$  Work on all real $t$. Describe the long-term behavior.",
+    "hints": [
+      "A real matrix has conjugate eigenvalues.",
+      "Write the upper eigenvector as $p+iq$ and distribute $\\cos bt+i\\sin bt$ carefully."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}c_{1} \\left(- \\sin{\\left(3 t \\right)} + \\cos{\\left(3 t \\right)}\\right) + c_{2} \\left(\\sin{\\left(3 t \\right)} + \\cos{\\left(3 t \\right)}\\right)\\\\c_{1} \\cos{\\left(3 t \\right)} + c_{2} \\sin{\\left(3 t \\right)} + c_{3} e^{2 t}\\\\c_{3} e^{2 t}\\end{bmatrix}$$  The constants are arbitrary. The oscillatory modes are bounded. A nonzero coefficient of $e^{2t}$ makes the trajectory unbounded.",
+    "steps": [
+      "The characteristic polynomial is $p_A(\\lambda)=\\lambda^{3} - 2 \\lambda^{2} + 9 \\lambda - 18$. A real factorization is $\\left(\\lambda - 2\\right) \\left(\\lambda^{2} + 9\\right)$.",
+      "For the upper-half-plane root $3 i$, solve $(A-\\lambda I)v=0$. A choice is $\\begin{bmatrix}1 + i\\\\1\\\\0\\end{bmatrix}$, with real part $\\begin{bmatrix}1\\\\1\\\\0\\end{bmatrix}$ and imaginary part $\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}$. The real root $2$ has eigenvector $\\begin{bmatrix}0\\\\1\\\\1\\end{bmatrix}$.",
+      "Take the real and imaginary parts of $e^{(a+bi)t}(p+iq)$. The resulting columns are $e^{at}(p\\cos bt-q\\sin bt)$ and $e^{at}(p\\sin bt+q\\cos bt)$. The mode columns are $X_1(t)=\\begin{bmatrix}- \\sin{\\left(3 t \\right)} + \\cos{\\left(3 t \\right)}\\\\\\cos{\\left(3 t \\right)}\\\\0\\end{bmatrix}$, $X_2(t)=\\begin{bmatrix}\\sin{\\left(3 t \\right)} + \\cos{\\left(3 t \\right)}\\\\\\sin{\\left(3 t \\right)}\\\\0\\end{bmatrix}$, $X_3(t)=\\begin{bmatrix}0\\\\e^{2 t}\\\\e^{2 t}\\end{bmatrix}$.",
+      "The factor $1$ controls the amplitude of the oscillatory pair. The oscillatory modes are bounded. A nonzero coefficient of $e^{2t}$ makes the trajectory unbounded."
+    ],
+    "verify": "Check each mode satisfies $X_j'=AX_j$. The nonzero determinant is $- e^{2 t}$.",
+    "mistakes": [
+      "Dropping the minus sign in the real part",
+      "Taking the imaginary part of the eigenvalue as a growth rate"
+    ],
+    "prerequisites": [
+      "eigendata",
+      "system-theory"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M025",
+    "title": "Angular frequency in a real system",
+    "midterm": 2,
+    "topic": "systems",
+    "subtopic": "complex",
+    "tags": [],
+    "source": {
+      "style": "Zill",
+      "section": "8.2.3"
+    },
+    "difficulty": "Medium",
+    "minutes": 9,
+    "points": 4,
+    "question": "Find the general real-valued solution. $$\\begin{aligned}x' &=3 x + 8 y\\\\y' &=- 2 x + 3 y\\end{aligned}$$  Work on all real $t$. Give the angular frequency and the period of the oscillatory factors.",
+    "hints": [
+      "A real matrix has conjugate eigenvalues.",
+      "Write the upper eigenvector as $p+iq$ and distribute $\\cos bt+i\\sin bt$ carefully."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}2 c_{1} e^{3 t} \\cos{\\left(4 t \\right)} + 2 c_{2} e^{3 t} \\sin{\\left(4 t \\right)}\\\\- c_{1} e^{3 t} \\sin{\\left(4 t \\right)} + c_{2} e^{3 t} \\cos{\\left(4 t \\right)}\\end{bmatrix}$$  The constants are arbitrary. The angular frequency is $4$ and the oscillatory period is $\\frac{\\pi}{2}$.",
+    "steps": [
+      "The characteristic polynomial is $p_A(\\lambda)=\\lambda^{2} - 6 \\lambda + 25$. A real factorization is $\\left(\\lambda - 3\\right)^{2} + 16$.",
+      "For the upper-half-plane root $3 + 4 i$, solve $(A-\\lambda I)v=0$. A choice is $\\begin{bmatrix}2\\\\i\\end{bmatrix}$, with real part $\\begin{bmatrix}2\\\\0\\end{bmatrix}$ and imaginary part $\\begin{bmatrix}0\\\\1\\end{bmatrix}$.",
+      "Take the real and imaginary parts of $e^{(a+bi)t}(p+iq)$. The resulting columns are $e^{at}(p\\cos bt-q\\sin bt)$ and $e^{at}(p\\sin bt+q\\cos bt)$. The mode columns are $X_1(t)=\\begin{bmatrix}2 e^{3 t} \\cos{\\left(4 t \\right)}\\\\- e^{3 t} \\sin{\\left(4 t \\right)}\\end{bmatrix}$, $X_2(t)=\\begin{bmatrix}2 e^{3 t} \\sin{\\left(4 t \\right)}\\\\e^{3 t} \\cos{\\left(4 t \\right)}\\end{bmatrix}$.",
+      "The trigonometric factors have argument $4 t$. The angular frequency is $4$ and the oscillatory period is $\\frac{\\pi}{2}$."
+    ],
+    "verify": "Check each mode satisfies $X_j'=AX_j$. The nonzero determinant is $2 e^{6 t}$.",
+    "mistakes": [
+      "Dropping the minus sign in the real part",
+      "Taking the imaginary part of the eigenvalue as a growth rate"
+    ],
+    "prerequisites": [
+      "eigendata",
+      "system-theory"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M026",
+    "title": "Oscillatory decay from two initial components",
+    "midterm": 2,
+    "topic": "systems",
+    "subtopic": "complex",
+    "tags": [],
+    "source": {
+      "style": "Zill",
+      "section": "8.2.3"
+    },
+    "difficulty": "Medium",
+    "minutes": 9,
+    "points": 4,
+    "question": "Solve the initial-value problem using real-valued modes. $$X'=\\begin{bmatrix}-5 & 2\\\\-4 & -1\\end{bmatrix}X$$  with $X(0)=\\begin{bmatrix}-2\\\\5\\end{bmatrix}$. Work on all real $t$.",
+    "hints": [
+      "A real matrix has conjugate eigenvalues.",
+      "Write the upper eigenvector as $p+iq$ and distribute $\\cos bt+i\\sin bt$ carefully."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}7 e^{- 3 t} \\sin{\\left(2 t \\right)} - 2 e^{- 3 t} \\cos{\\left(2 t \\right)}\\\\- 2 \\left(- \\sin{\\left(2 t \\right)} + \\cos{\\left(2 t \\right)}\\right) e^{- 3 t} + 7 \\left(\\sin{\\left(2 t \\right)} + \\cos{\\left(2 t \\right)}\\right) e^{- 3 t}\\end{bmatrix}$$ ",
+    "steps": [
+      "The characteristic polynomial is $p_A(\\lambda)=\\lambda^{2} + 6 \\lambda + 13$. A real factorization is $\\left(\\lambda + 3\\right)^{2} + 4$.",
+      "For the upper-half-plane root $-3 + 2 i$, solve $(A-\\lambda I)v=0$. A choice is $\\begin{bmatrix}1\\\\1 + i\\end{bmatrix}$, with real part $\\begin{bmatrix}1\\\\1\\end{bmatrix}$ and imaginary part $\\begin{bmatrix}0\\\\1\\end{bmatrix}$.",
+      "Take the real and imaginary parts of $e^{(a+bi)t}(p+iq)$. The resulting columns are $e^{at}(p\\cos bt-q\\sin bt)$ and $e^{at}(p\\sin bt+q\\cos bt)$. The mode columns are $X_1(t)=\\begin{bmatrix}e^{- 3 t} \\cos{\\left(2 t \\right)}\\\\\\left(- \\sin{\\left(2 t \\right)} + \\cos{\\left(2 t \\right)}\\right) e^{- 3 t}\\end{bmatrix}$, $X_2(t)=\\begin{bmatrix}e^{- 3 t} \\sin{\\left(2 t \\right)}\\\\\\left(\\sin{\\left(2 t \\right)} + \\cos{\\left(2 t \\right)}\\right) e^{- 3 t}\\end{bmatrix}$.",
+      "Impose the initial condition by solving $\\Phi(0)c=\\begin{bmatrix}-2\\\\5\\end{bmatrix}$. The constant vector is $\\begin{bmatrix}-2\\\\7\\end{bmatrix}$."
+    ],
+    "verify": "Check each mode satisfies $X_j'=AX_j$. The nonzero determinant is $e^{- 6 t}$. Substitute the initial time in the reported solution.",
+    "mistakes": [
+      "Dropping the minus sign in the real part",
+      "Taking the imaginary part of the eigenvalue as a growth rate"
+    ],
+    "prerequisites": [
+      "eigendata",
+      "system-theory"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M027",
+    "title": "Two-dimensional defective eigenvalue",
+    "midterm": 2,
+    "topic": "systems",
+    "subtopic": "repeated",
+    "tags": [],
+    "source": {
+      "style": "Zill",
+      "section": "8.2.2"
+    },
+    "difficulty": "Hard",
+    "minutes": 9,
+    "points": 4,
+    "question": "Find the eigenspace dimensions and solve the initial-value problem. $$\\begin{aligned}x' &=3 x + y\\\\y' &=- 4 x - y\\end{aligned}$$  with $X(0)=\\begin{bmatrix}2\\\\-1\\end{bmatrix}$. Work on all real $t$.",
+    "hints": [
+      "Find the geometric multiplicity before looking for a generalized vector.",
+      "A chain satisfies $(A-\\lambda I)w=v$, then $(A-\\lambda I)q=w$ if a third vector is needed."
+    ],
+    "answer": "Eigenspace dimensions are $\\dim E_{1}=1$. $$X(t)=\\begin{bmatrix}3 t e^{t} + 2 e^{t}\\\\3 \\left(1 - 2 t\\right) e^{t} - 4 e^{t}\\end{bmatrix}$$ ",
+    "steps": [
+      "The characteristic polynomial is $p_A(\\lambda)=\\lambda^{2} - 2 \\lambda + 1$. Its factorization is $\\left(\\lambda - 1\\right)^{2}$. Row reduction gives $\\dim E_{1}=1$.",
+      "For $\\lambda=1$, a kernel vector is $v_1=\\begin{bmatrix}1\\\\-2\\end{bmatrix}$.",
+      "Solve $(A-\\lambda I)v_2=v_1$ to obtain $v_2=\\begin{bmatrix}0\\\\1\\end{bmatrix}$.",
+      "Use one pure exponential for each independent eigenvector. A chain of length two contributes $e^{\\lambda t}v$ and $e^{\\lambda t}(w+tv)$. The mode columns are $X_1(t)=\\begin{bmatrix}e^{t}\\\\- 2 e^{t}\\end{bmatrix}$, $X_2(t)=\\begin{bmatrix}t e^{t}\\\\\\left(1 - 2 t\\right) e^{t}\\end{bmatrix}$.",
+      "Impose the initial condition by solving $\\Phi(0)c=\\begin{bmatrix}2\\\\-1\\end{bmatrix}$. The constant vector is $\\begin{bmatrix}2\\\\3\\end{bmatrix}$."
+    ],
+    "verify": "Check each mode satisfies $X_j'=AX_j$. The nonzero determinant is $e^{2 t}$. Check every displayed generalized eigenvector equation.",
+    "mistakes": [
+      "Assuming a repeated root supplies multiple independent eigenvectors",
+      "Omitting $t^2/2$ in a length-three chain"
+    ],
+    "prerequisites": [
+      "eigendata",
+      "system-theory"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M028",
+    "title": "A generalized eigenvector with negative entries",
+    "midterm": 2,
+    "topic": "systems",
+    "subtopic": "repeated",
+    "tags": [],
+    "source": {
+      "style": "Zill",
+      "section": "8.2.2"
+    },
+    "difficulty": "Hard",
+    "minutes": 9,
+    "points": 4,
+    "question": "Find the eigenspace dimensions and the general solution. $$X'=\\begin{bmatrix}-4 & 4\\\\-1 & 0\\end{bmatrix}X$$  Work on all real $t$. Choose $v_1$ with first entry 2 and $v_2$ with second entry zero.",
+    "hints": [
+      "Find the geometric multiplicity before looking for a generalized vector.",
+      "A chain satisfies $(A-\\lambda I)w=v$, then $(A-\\lambda I)q=w$ if a third vector is needed."
+    ],
+    "answer": "Eigenspace dimensions are $\\dim E_{-2}=1$. $$X(t)=\\begin{bmatrix}2 c_{1} e^{- 2 t} + c_{2} \\left(2 t - 1\\right) e^{- 2 t}\\\\c_{1} e^{- 2 t} + c_{2} t e^{- 2 t}\\end{bmatrix}$$  The constants are arbitrary.",
+    "steps": [
+      "The characteristic polynomial is $p_A(\\lambda)=\\lambda^{2} + 4 \\lambda + 4$. Its factorization is $\\left(\\lambda + 2\\right)^{2}$. Row reduction gives $\\dim E_{-2}=1$.",
+      "For $\\lambda=-2$, a kernel vector is $v_1=\\begin{bmatrix}2\\\\1\\end{bmatrix}$.",
+      "Solve $(A-\\lambda I)v_2=v_1$ to obtain $v_2=\\begin{bmatrix}-1\\\\0\\end{bmatrix}$.",
+      "Use one pure exponential for each independent eigenvector. A chain of length two contributes $e^{\\lambda t}v$ and $e^{\\lambda t}(w+tv)$. The mode columns are $X_1(t)=\\begin{bmatrix}2 e^{- 2 t}\\\\e^{- 2 t}\\end{bmatrix}$, $X_2(t)=\\begin{bmatrix}\\left(2 t - 1\\right) e^{- 2 t}\\\\t e^{- 2 t}\\end{bmatrix}$."
+    ],
+    "verify": "Check each mode satisfies $X_j'=AX_j$. The nonzero determinant is $e^{- 4 t}$. Check every displayed generalized eigenvector equation.",
+    "mistakes": [
+      "Assuming a repeated root supplies multiple independent eigenvectors",
+      "Omitting $t^2/2$ in a length-three chain"
+    ],
+    "prerequisites": [
+      "eigendata",
+      "system-theory"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M029",
+    "title": "Repeated eigenvalue with a two-dimensional eigenspace",
+    "midterm": 2,
+    "topic": "systems",
+    "subtopic": "repeated",
+    "tags": [],
+    "source": {
+      "style": "Zill",
+      "section": "8.2.2"
+    },
+    "difficulty": "Hard",
+    "minutes": 15,
+    "points": 4,
+    "question": "Find the eigenspace dimensions and the general solution. $$X'=\\begin{bmatrix}2 & 0 & -3\\\\0 & 2 & 3\\\\0 & 0 & -1\\end{bmatrix}X$$  Work on all real $t$.",
+    "hints": [
+      "Find the geometric multiplicity before looking for a generalized vector.",
+      "A chain satisfies $(A-\\lambda I)w=v$, then $(A-\\lambda I)q=w$ if a third vector is needed."
+    ],
+    "answer": "Eigenspace dimensions are $\\dim E_{2}=2$, $\\dim E_{-1}=1$. $$X(t)=\\begin{bmatrix}c_{1} e^{2 t} + c_{3} e^{- t}\\\\c_{2} e^{2 t} - c_{3} e^{- t}\\\\c_{3} e^{- t}\\end{bmatrix}$$  The constants are arbitrary.",
+    "steps": [
+      "The characteristic polynomial is $p_A(\\lambda)=\\lambda^{3} - 3 \\lambda^{2} + 4$. Its factorization is $\\left(\\lambda - 2\\right)^{2} \\left(\\lambda + 1\\right)$. Row reduction gives $\\dim E_{2}=2$, $\\dim E_{-1}=1$.",
+      "For $\\lambda=2$, a kernel vector is $v_1=\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}$.",
+      "For $\\lambda=2$, a kernel vector is $v_2=\\begin{bmatrix}0\\\\1\\\\0\\end{bmatrix}$.",
+      "For $\\lambda=-1$, a kernel vector is $v_3=\\begin{bmatrix}1\\\\-1\\\\1\\end{bmatrix}$.",
+      "Use one pure exponential for each independent eigenvector. The mode columns are $X_1(t)=\\begin{bmatrix}e^{2 t}\\\\0\\\\0\\end{bmatrix}$, $X_2(t)=\\begin{bmatrix}0\\\\e^{2 t}\\\\0\\end{bmatrix}$, $X_3(t)=\\begin{bmatrix}e^{- t}\\\\- e^{- t}\\\\e^{- t}\\end{bmatrix}$."
+    ],
+    "verify": "Check each mode satisfies $X_j'=AX_j$. The nonzero determinant is $e^{3 t}$. Check every displayed generalized eigenvector equation.",
+    "mistakes": [
+      "Assuming a repeated root supplies multiple independent eigenvectors",
+      "Omitting $t^2/2$ in a length-three chain"
+    ],
+    "prerequisites": [
+      "eigendata",
+      "system-theory"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M030",
+    "title": "Length-three eigenvector chain",
+    "midterm": 2,
+    "topic": "systems",
+    "subtopic": "repeated",
+    "tags": [
+      "fundamental-matrix",
+      "eigendata"
+    ],
+    "source": {
+      "style": "Zill",
+      "section": "8.2.2"
+    },
+    "difficulty": "Mixed",
+    "minutes": 15,
+    "points": 4,
+    "question": "Find the eigenspace dimensions and solve the initial-value problem. $$X'=\\begin{bmatrix}-2 & 1 & 0\\\\-1 & 0 & 1\\\\0 & 0 & -1\\end{bmatrix}X$$  with $X(0)=\\begin{bmatrix}1\\\\3\\\\2\\end{bmatrix}$. Work on all real $t$.",
+    "hints": [
+      "Find the geometric multiplicity before looking for a generalized vector.",
+      "A chain satisfies $(A-\\lambda I)w=v$, then $(A-\\lambda I)q=w$ if a third vector is needed."
+    ],
+    "answer": "Eigenspace dimensions are $\\dim E_{-1}=1$. $$X(t)=\\begin{bmatrix}t^{2} e^{- t} + 2 t e^{- t} + e^{- t}\\\\t \\left(t + 2\\right) e^{- t} + 2 \\left(t + 1\\right) e^{- t} + e^{- t}\\\\2 e^{- t}\\end{bmatrix}$$ ",
+    "steps": [
+      "The characteristic polynomial is $p_A(\\lambda)=\\lambda^{3} + 3 \\lambda^{2} + 3 \\lambda + 1$. Its factorization is $\\left(\\lambda + 1\\right)^{3}$. Row reduction gives $\\dim E_{-1}=1$.",
+      "For $\\lambda=-1$, a kernel vector is $v_1=\\begin{bmatrix}1\\\\1\\\\0\\end{bmatrix}$.",
+      "Solve $(A-\\lambda I)v_2=v_1$ to obtain $v_2=\\begin{bmatrix}0\\\\1\\\\0\\end{bmatrix}$.",
+      "Solve $(A-\\lambda I)v_3=v_2$ to obtain $v_3=\\begin{bmatrix}0\\\\0\\\\1\\end{bmatrix}$.",
+      "Use one pure exponential for each independent eigenvector. A chain of length two contributes $e^{\\lambda t}v$ and $e^{\\lambda t}(w+tv)$. For the third vector $q$, add $e^{\\lambda t}(q+tw+t^2v/2)$. The mode columns are $X_1(t)=\\begin{bmatrix}e^{- t}\\\\e^{- t}\\\\0\\end{bmatrix}$, $X_2(t)=\\begin{bmatrix}t e^{- t}\\\\\\left(t + 1\\right) e^{- t}\\\\0\\end{bmatrix}$, $X_3(t)=\\begin{bmatrix}\\frac{t^{2} e^{- t}}{2}\\\\\\frac{t \\left(t + 2\\right) e^{- t}}{2}\\\\e^{- t}\\end{bmatrix}$.",
+      "Impose the initial condition by solving $\\Phi(0)c=\\begin{bmatrix}1\\\\3\\\\2\\end{bmatrix}$. The constant vector is $\\begin{bmatrix}1\\\\2\\\\2\\end{bmatrix}$."
+    ],
+    "verify": "Check each mode satisfies $X_j'=AX_j$. The nonzero determinant is $e^{- 3 t}$. Check every displayed generalized eigenvector equation.",
+    "mistakes": [
+      "Assuming a repeated root supplies multiple independent eigenvectors",
+      "Omitting $t^2/2$ in a length-three chain"
+    ],
+    "prerequisites": [
+      "eigendata",
+      "system-theory"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M031",
+    "title": "One defective root and one simple root",
+    "midterm": 2,
+    "topic": "systems",
+    "subtopic": "repeated",
+    "tags": [
+      "fundamental-matrix",
+      "eigendata"
+    ],
+    "source": {
+      "style": "Zill",
+      "section": "8.2.2"
+    },
+    "difficulty": "Mixed",
+    "minutes": 15,
+    "points": 4,
+    "question": "Find the eigenspace dimensions and solve the initial-value problem. $$\\begin{aligned}x' &=- x + y + 4 z\\\\y' &=- y\\\\z' &=3 z\\end{aligned}$$  with $X(0)=\\begin{bmatrix}2\\\\-1\\\\1\\end{bmatrix}$. Work on all real $t$.",
+    "hints": [
+      "Find the geometric multiplicity before looking for a generalized vector.",
+      "A chain satisfies $(A-\\lambda I)w=v$, then $(A-\\lambda I)q=w$ if a third vector is needed."
+    ],
+    "answer": "Eigenspace dimensions are $\\dim E_{-1}=1$, $\\dim E_{3}=1$. $$X(t)=\\begin{bmatrix}- t e^{- t} + e^{3 t} + e^{- t}\\\\- e^{- t}\\\\e^{3 t}\\end{bmatrix}$$ ",
+    "steps": [
+      "The characteristic polynomial is $p_A(\\lambda)=\\lambda^{3} - \\lambda^{2} - 5 \\lambda - 3$. Its factorization is $\\left(\\lambda - 3\\right) \\left(\\lambda + 1\\right)^{2}$. Row reduction gives $\\dim E_{-1}=1$, $\\dim E_{3}=1$.",
+      "For $\\lambda=-1$, a kernel vector is $v_1=\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}$.",
+      "Solve $(A-\\lambda I)v_2=v_1$ to obtain $v_2=\\begin{bmatrix}0\\\\1\\\\0\\end{bmatrix}$.",
+      "For $\\lambda=3$, a kernel vector is $v_3=\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix}$.",
+      "Use one pure exponential for each independent eigenvector. A chain of length two contributes $e^{\\lambda t}v$ and $e^{\\lambda t}(w+tv)$. The mode columns are $X_1(t)=\\begin{bmatrix}e^{- t}\\\\0\\\\0\\end{bmatrix}$, $X_2(t)=\\begin{bmatrix}t e^{- t}\\\\e^{- t}\\\\0\\end{bmatrix}$, $X_3(t)=\\begin{bmatrix}e^{3 t}\\\\0\\\\e^{3 t}\\end{bmatrix}$.",
+      "Impose the initial condition by solving $\\Phi(0)c=\\begin{bmatrix}2\\\\-1\\\\1\\end{bmatrix}$. The constant vector is $\\begin{bmatrix}1\\\\-1\\\\1\\end{bmatrix}$."
+    ],
+    "verify": "Check each mode satisfies $X_j'=AX_j$. The nonzero determinant is $e^{t}$. Check every displayed generalized eigenvector equation.",
+    "mistakes": [
+      "Assuming a repeated root supplies multiple independent eigenvectors",
+      "Omitting $t^2/2$ in a length-three chain"
+    ],
+    "prerequisites": [
+      "eigendata",
+      "system-theory"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M032",
+    "title": "Nilpotent system and a linear-in-time mode",
+    "midterm": 2,
+    "topic": "systems",
+    "subtopic": "repeated",
+    "tags": [],
+    "source": {
+      "style": "Zill",
+      "section": "8.2.2"
+    },
+    "difficulty": "Hard",
+    "minutes": 9,
+    "points": 4,
+    "question": "Find the eigenspace dimensions and the general solution. $$\\begin{aligned}x' &=- 2 x + y\\\\y' &=- 4 x + 2 y\\end{aligned}$$  Work on all real $t$.",
+    "hints": [
+      "Find the geometric multiplicity before looking for a generalized vector.",
+      "A chain satisfies $(A-\\lambda I)w=v$, then $(A-\\lambda I)q=w$ if a third vector is needed."
+    ],
+    "answer": "Eigenspace dimensions are $\\dim E_{0}=1$. $$X(t)=\\begin{bmatrix}c_{1} + c_{2} \\left(t - 1\\right)\\\\2 c_{1} + c_{2} \\left(2 t - 1\\right)\\end{bmatrix}$$  The constants are arbitrary.",
+    "steps": [
+      "The characteristic polynomial is $p_A(\\lambda)=\\lambda^{2}$. Its factorization is $\\lambda^{2}$. Row reduction gives $\\dim E_{0}=1$.",
+      "For $\\lambda=0$, a kernel vector is $v_1=\\begin{bmatrix}1\\\\2\\end{bmatrix}$.",
+      "Solve $(A-\\lambda I)v_2=v_1$ to obtain $v_2=\\begin{bmatrix}-1\\\\-1\\end{bmatrix}$.",
+      "Use one pure exponential for each independent eigenvector. A chain of length two contributes $e^{\\lambda t}v$ and $e^{\\lambda t}(w+tv)$. The mode columns are $X_1(t)=\\begin{bmatrix}1\\\\2\\end{bmatrix}$, $X_2(t)=\\begin{bmatrix}t - 1\\\\2 t - 1\\end{bmatrix}$."
+    ],
+    "verify": "Check each mode satisfies $X_j'=AX_j$. The nonzero determinant is $1$. Check every displayed generalized eigenvector equation.",
+    "mistakes": [
+      "Assuming a repeated root supplies multiple independent eigenvectors",
+      "Omitting $t^2/2$ in a length-three chain"
+    ],
+    "prerequisites": [
+      "eigendata",
+      "system-theory"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M033",
+    "title": "Three equal eigenvalues and two independent eigenvectors",
+    "midterm": 2,
+    "topic": "systems",
+    "subtopic": "repeated",
+    "tags": [
+      "fundamental-matrix",
+      "eigendata"
+    ],
+    "source": {
+      "style": "Boyce",
+      "section": "7.8"
+    },
+    "difficulty": "Mixed",
+    "minutes": 15,
+    "points": 4,
+    "question": "Find the eigenspace dimensions and the general solution. $$X'=\\begin{bmatrix}2 & -1 & 0\\\\1 & 0 & 0\\\\0 & 0 & 1\\end{bmatrix}X$$  Work on all real $t$.",
+    "hints": [
+      "Find the geometric multiplicity before looking for a generalized vector.",
+      "A chain satisfies $(A-\\lambda I)w=v$, then $(A-\\lambda I)q=w$ if a third vector is needed."
+    ],
+    "answer": "Eigenspace dimensions are $\\dim E_{1}=2$. $$X(t)=\\begin{bmatrix}c_{1} e^{t} + c_{2} \\left(t + 1\\right) e^{t}\\\\c_{1} e^{t} + c_{2} t e^{t}\\\\c_{3} e^{t}\\end{bmatrix}$$  The constants are arbitrary.",
+    "steps": [
+      "The characteristic polynomial is $p_A(\\lambda)=\\lambda^{3} - 3 \\lambda^{2} + 3 \\lambda - 1$. Its factorization is $\\left(\\lambda - 1\\right)^{3}$. Row reduction gives $\\dim E_{1}=2$.",
+      "For $\\lambda=1$, a kernel vector is $v_1=\\begin{bmatrix}1\\\\1\\\\0\\end{bmatrix}$.",
+      "Solve $(A-\\lambda I)v_2=v_1$ to obtain $v_2=\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}$.",
+      "For $\\lambda=1$, a kernel vector is $v_3=\\begin{bmatrix}0\\\\0\\\\1\\end{bmatrix}$.",
+      "Use one pure exponential for each independent eigenvector. A chain of length two contributes $e^{\\lambda t}v$ and $e^{\\lambda t}(w+tv)$. The mode columns are $X_1(t)=\\begin{bmatrix}e^{t}\\\\e^{t}\\\\0\\end{bmatrix}$, $X_2(t)=\\begin{bmatrix}\\left(t + 1\\right) e^{t}\\\\t e^{t}\\\\0\\end{bmatrix}$, $X_3(t)=\\begin{bmatrix}0\\\\0\\\\e^{t}\\end{bmatrix}$."
+    ],
+    "verify": "Check each mode satisfies $X_j'=AX_j$. The nonzero determinant is $- e^{3 t}$. Check every displayed generalized eigenvector equation.",
+    "mistakes": [
+      "Assuming a repeated root supplies multiple independent eigenvectors",
+      "Omitting $t^2/2$ in a length-three chain"
+    ],
+    "prerequisites": [
+      "eigendata",
+      "system-theory"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M034",
+    "title": "Prove a proposed Euler-system basis",
+    "midterm": 2,
+    "topic": "systems",
+    "subtopic": "system-theory",
+    "tags": [
+      "fundamental-matrix"
+    ],
+    "source": {
+      "style": "Zill",
+      "section": "8.1"
+    },
+    "difficulty": "Mixed",
+    "minutes": 11,
+    "points": 4,
+    "question": "Check that $X_1=\\begin{bmatrix}t\\\\0\\end{bmatrix}$ and $X_2=\\begin{bmatrix}\\frac{1}{3 t^{2}}\\\\\\frac{1}{t^{2}}\\end{bmatrix}$ form a fundamental set. Then solve the IVP. $$X'=\\begin{bmatrix}\\frac{1}{t} & - \\frac{1}{t}\\\\0 & - \\frac{2}{t}\\end{bmatrix}X$$  with $X(2)=\\begin{bmatrix}3\\\\3\\end{bmatrix}$. Work on $t>0$.",
+    "hints": [
+      "A valid column must satisfy the ODE and the columns must be independent.",
+      "Evaluate the basis at $t=2$ to impose the data."
+    ],
+    "answer": "The given columns form a fundamental set. $$X(t)=\\begin{bmatrix}t + \\frac{4}{t^{2}}\\\\\\frac{12}{t^{2}}\\end{bmatrix}$$ ",
+    "steps": [
+      "Differentiate the two proposed columns and compute $A(t)X_j(t)$ separately. $$X_1'(t)=A(t)X_1(t)=\\begin{bmatrix}1\\\\0\\end{bmatrix}$$ $$X_2'(t)=A(t)X_2(t)=\\begin{bmatrix}- \\frac{2}{3 t^{3}}\\\\- \\frac{2}{t^{3}}\\end{bmatrix}$$ ",
+      "The column determinant is $\\frac{1}{t}$, which is nonzero for $t>0$.",
+      "The coefficients are continuous on $(0,\\infty)$. Existence and uniqueness on that interval let the two independent columns span the two-dimensional solution space.",
+      "Impose the initial condition by solving $\\Phi(2)c=\\begin{bmatrix}3\\\\3\\end{bmatrix}$. The constant vector is $\\begin{bmatrix}1\\\\12\\end{bmatrix}$."
+    ],
+    "verify": "Recheck each derivative and evaluate the final answer at $t=2$.",
+    "mistakes": [
+      "Checking independence without checking the ODE",
+      "Crossing the singular coefficient at $t=0$"
+    ],
+    "prerequisites": [
+      "matrix-algebra"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M035",
+    "title": "Test a time-dependent superposition",
+    "midterm": 2,
+    "topic": "systems",
+    "subtopic": "system-theory",
+    "tags": [
+      "fundamental-matrix"
+    ],
+    "source": {
+      "style": "Zill",
+      "section": "8.1"
+    },
+    "difficulty": "Medium",
+    "minutes": 7,
+    "points": 4,
+    "question": "Given $A(t)=\\begin{bmatrix}1 & - 2 t - 1\\\\0 & -1\\end{bmatrix}$, check that the columns of $\\Phi(t)=\\begin{bmatrix}e^{t} & \\left(t + 1\\right) e^{- t}\\\\0 & e^{- t}\\end{bmatrix}$ form a fundamental set for $X'=A(t)X$ on $\\mathbb R$. Does $Y(t)=X_1(t)+tX_2(t)$ also solve the system?",
+    "hints": [
+      "Differentiate $tX_2$ with the product rule.",
+      "Use the determinant of the proposed column matrix for independence."
+    ],
+    "answer": "The columns are a fundamental set. The residual for $Y$ is $Y'-A(t)Y=X_2(t)$, so $Y$ fails to satisfy the equation.",
+    "steps": [
+      "Direct multiplication and differentiation give $$\\Phi'(t)=A(t)\\Phi(t)=\\begin{bmatrix}e^{t} & - \\left(t + 1\\right) e^{- t} + e^{- t}\\\\0 & - e^{- t}\\end{bmatrix}$$ ",
+      "The determinant is $e^te^{-t}=1$, so independence holds for every real $t$.",
+      "Differentiate $X_1+tX_2$. The terms $X_1'+tX_2'$ equal $A(t)(X_1+tX_2)$, while the product rule adds $X_2$.",
+      "The second entry of $X_2$ is $e^{-t}$, which is positive on $\\mathbb R$."
+    ],
+    "verify": "Verify the second coordinate of $Y'-A(t)Y$ is $e^{-t}$.",
+    "mistakes": [
+      "Using constant-coefficient superposition with a time-dependent coefficient",
+      "Missing the product-rule term"
+    ],
+    "prerequisites": [
+      "matrix-algebra"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M036",
+    "title": "Normalize two exponential columns at zero",
+    "midterm": 2,
+    "topic": "fundamental",
+    "subtopic": "fundamental-matrix",
+    "tags": [
+      "distinct"
+    ],
+    "source": {
+      "style": "Boyce",
+      "section": "7.7"
+    },
+    "difficulty": "Hard",
+    "minutes": 9,
+    "points": 4,
+    "question": "Find a fundamental matrix $\\Phi(t)$ for the system and then its normalized form $\\Psi(t)$ satisfying $\\Psi(0)=I$. $$X'=\\begin{bmatrix}5 & -6\\\\3 & -4\\end{bmatrix}X$$  Work on all real $t$.",
+    "hints": [
+      "Use a set of independent solution columns.",
+      "Postmultiply $\\Phi(t)$ by the inverse of its value at the normalization time."
+    ],
+    "answer": "$$\\Phi(t)=\\begin{bmatrix}e^{- t} & 2 e^{2 t}\\\\e^{- t} & e^{2 t}\\end{bmatrix}$$ $$\\Psi(t)=\\begin{bmatrix}\\left(2 e^{3 t} - 1\\right) e^{- t} & 2 \\left(1 - e^{3 t}\\right) e^{- t}\\\\\\left(e^{3 t} - 1\\right) e^{- t} & \\left(2 - e^{3 t}\\right) e^{- t}\\end{bmatrix}$$ ",
+    "steps": [
+      "The roots are $-1$ and $2$. Solving the kernel equations gives the directions $(1,1)^T$ and $(2,1)^T$.",
+      "Stack the independent columns to get $\\Phi(t)=\\begin{bmatrix}e^{- t} & 2 e^{2 t}\\\\e^{- t} & e^{2 t}\\end{bmatrix}$.",
+      "At the normalization time, the inverse of the column matrix is $\\begin{bmatrix}-1 & 2\\\\1 & -1\\end{bmatrix}$.",
+      "Postmultiply by this constant matrix. The derivative relation survives multiplication by a constant on the right, and the value at the specified time becomes $I$."
+    ],
+    "verify": "Check $\\Psi'=A(t)\\Psi$ and the required identity matrix at the normalization time.",
+    "mistakes": [
+      "Premultiplying by the inverse instead of postmultiplying",
+      "Normalizing each column separately"
+    ],
+    "prerequisites": [
+      "system-theory",
+      "distinct"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M037",
+    "title": "A real normalized matrix from complex modes",
+    "midterm": 2,
+    "topic": "fundamental",
+    "subtopic": "fundamental-matrix",
+    "tags": [
+      "complex"
+    ],
+    "source": {
+      "style": "Boyce",
+      "section": "7.7"
+    },
+    "difficulty": "Mixed",
+    "minutes": 9,
+    "points": 4,
+    "question": "Find a fundamental matrix $\\Phi(t)$ for the system and then its normalized form $\\Psi(t)$ satisfying $\\Psi(0)=I$. $$X'=\\begin{bmatrix}-1 & 4\\\\-1 & -1\\end{bmatrix}X$$  Work on all real $t$.",
+    "hints": [
+      "Use a set of independent solution columns.",
+      "Postmultiply $\\Phi(t)$ by the inverse of its value at the normalization time."
+    ],
+    "answer": "$$\\Phi(t)=\\begin{bmatrix}2 e^{- t} \\cos{\\left(2 t \\right)} & 2 e^{- t} \\sin{\\left(2 t \\right)}\\\\- e^{- t} \\sin{\\left(2 t \\right)} & e^{- t} \\cos{\\left(2 t \\right)}\\end{bmatrix}$$ $$\\Psi(t)=\\begin{bmatrix}e^{- t} \\cos{\\left(2 t \\right)} & 2 e^{- t} \\sin{\\left(2 t \\right)}\\\\- \\frac{e^{- t} \\sin{\\left(2 t \\right)}}{2} & e^{- t} \\cos{\\left(2 t \\right)}\\end{bmatrix}$$ ",
+    "steps": [
+      "The roots are $-1\\pm2i$. For the upper root, use $(2,i)^T$. The real and imaginary parts of $e^{(-1+2i)t}(2,i)^T$ supply the columns.",
+      "Stack the independent columns to get $\\Phi(t)=\\begin{bmatrix}2 e^{- t} \\cos{\\left(2 t \\right)} & 2 e^{- t} \\sin{\\left(2 t \\right)}\\\\- e^{- t} \\sin{\\left(2 t \\right)} & e^{- t} \\cos{\\left(2 t \\right)}\\end{bmatrix}$.",
+      "At the normalization time, the inverse of the column matrix is $\\begin{bmatrix}\\frac{1}{2} & 0\\\\0 & 1\\end{bmatrix}$.",
+      "Postmultiply by this constant matrix. The derivative relation survives multiplication by a constant on the right, and the value at the specified time becomes $I$."
+    ],
+    "verify": "Check $\\Psi'=A(t)\\Psi$ and the required identity matrix at the normalization time.",
+    "mistakes": [
+      "Premultiplying by the inverse instead of postmultiplying",
+      "Normalizing each column separately"
+    ],
+    "prerequisites": [
+      "system-theory",
+      "complex"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M038",
+    "title": "Normalize a defective system at a shifted time",
+    "midterm": 2,
+    "topic": "fundamental",
+    "subtopic": "fundamental-matrix",
+    "tags": [
+      "repeated"
+    ],
+    "source": {
+      "style": "Boyce",
+      "section": "7.7"
+    },
+    "difficulty": "Mixed",
+    "minutes": 9,
+    "points": 4,
+    "question": "Find a fundamental matrix $\\Phi(t)$ for the system and then its normalized form $\\Psi(t)$ satisfying $\\Psi(1)=I$. $$X'=\\begin{bmatrix}2 & 0\\\\3 & 2\\end{bmatrix}X$$  Work on all real $t$.",
+    "hints": [
+      "Use a set of independent solution columns.",
+      "Postmultiply $\\Phi(t)$ by the inverse of its value at the normalization time."
+    ],
+    "answer": "$$\\Phi(t)=\\begin{bmatrix}0 & \\frac{e^{2 t}}{3}\\\\e^{2 t} & t e^{2 t}\\end{bmatrix}$$ $$\\Psi(t)=\\begin{bmatrix}e^{2 t - 2} & 0\\\\3 \\left(t - 1\\right) e^{2 t - 2} & e^{2 t - 2}\\end{bmatrix}$$ ",
+    "steps": [
+      "The repeated eigenvalue is $2$. Take $v=(0,1)^T$ and solve $(A-2I)w=v$ with $w=(1/3,0)^T$. The chain gives $e^{2t}v$ and $e^{2t}(w+tv)$.",
+      "Stack the independent columns to get $\\Phi(t)=\\begin{bmatrix}0 & \\frac{e^{2 t}}{3}\\\\e^{2 t} & t e^{2 t}\\end{bmatrix}$.",
+      "At the normalization time, the inverse of the column matrix is $\\begin{bmatrix}- \\frac{3}{e^{2}} & e^{-2}\\\\\\frac{3}{e^{2}} & 0\\end{bmatrix}$.",
+      "Postmultiply by this constant matrix. The derivative relation survives multiplication by a constant on the right, and the value at the specified time becomes $I$."
+    ],
+    "verify": "Check $\\Psi'=A(t)\\Psi$ and the required identity matrix at the normalization time.",
+    "mistakes": [
+      "Premultiplying by the inverse instead of postmultiplying",
+      "Normalizing each column separately"
+    ],
+    "prerequisites": [
+      "system-theory",
+      "repeated"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M039",
+    "title": "State transition in three real modes",
+    "midterm": 2,
+    "topic": "fundamental",
+    "subtopic": "fundamental-matrix",
+    "tags": [
+      "distinct"
+    ],
+    "source": {
+      "style": "Boyce",
+      "section": "7.7"
+    },
+    "difficulty": "Mixed",
+    "minutes": 13,
+    "points": 4,
+    "question": "Find a fundamental matrix $\\Phi(t)$ for the system and then its normalized form $\\Psi(t)$ satisfying $\\Psi(0)=I$. $$X'=\\begin{bmatrix}0 & 0 & 0\\\\2 & -2 & 0\\\\-8 & 5 & 3\\end{bmatrix}X$$  Work on all real $t$.",
+    "hints": [
+      "Use a set of independent solution columns.",
+      "Postmultiply $\\Phi(t)$ by the inverse of its value at the normalization time."
+    ],
+    "answer": "$$\\Phi(t)=\\begin{bmatrix}1 & 0 & 0\\\\1 & e^{- 2 t} & 0\\\\1 & - e^{- 2 t} & e^{3 t}\\end{bmatrix}$$ $$\\Psi(t)=\\begin{bmatrix}1 & 0 & 0\\\\1 - e^{- 2 t} & e^{- 2 t} & 0\\\\- 2 e^{3 t} + 1 + e^{- 2 t} & \\left(e^{5 t} - 1\\right) e^{- 2 t} & e^{3 t}\\end{bmatrix}$$ ",
+    "steps": [
+      "The lower triangular $A$ gives roots $0,-2,3$. Solve the corresponding kernel equations to obtain $(1,1,1)^T$, $(0,1,-1)^T$, and $(0,0,1)^T$.",
+      "Stack the independent columns to get $\\Phi(t)=\\begin{bmatrix}1 & 0 & 0\\\\1 & e^{- 2 t} & 0\\\\1 & - e^{- 2 t} & e^{3 t}\\end{bmatrix}$.",
+      "At the normalization time, the inverse of the column matrix is $\\begin{bmatrix}1 & 0 & 0\\\\-1 & 1 & 0\\\\-2 & 1 & 1\\end{bmatrix}$.",
+      "Postmultiply by this constant matrix. The derivative relation survives multiplication by a constant on the right, and the value at the specified time becomes $I$."
+    ],
+    "verify": "Check $\\Psi'=A(t)\\Psi$ and the required identity matrix at the normalization time.",
+    "mistakes": [
+      "Premultiplying by the inverse instead of postmultiplying",
+      "Normalizing each column separately"
+    ],
+    "prerequisites": [
+      "system-theory",
+      "distinct"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M040",
+    "title": "Determine the valid interval of a solution basis",
+    "midterm": 2,
+    "topic": "fundamental",
+    "subtopic": "fundamental-matrix",
+    "tags": [
+      "system-theory"
+    ],
+    "source": {
+      "style": "Boyce",
+      "section": "7.4"
+    },
+    "difficulty": "Hard",
+    "minutes": 8,
+    "points": 4,
+    "question": "For $X'=A(t)X$ with $A(t)=\\begin{bmatrix}\\frac{2}{t} & 0\\\\\\frac{1}{t^{2}} & 0\\end{bmatrix}$, determine the largest positive interval containing $t=1$ on which $\\Phi(t)=\\begin{bmatrix}t^{2} & t^{2}\\\\t & t + 1\\end{bmatrix}$ is a fundamental matrix. Verify its determinant by the trace identity.",
+    "hints": [
+      "Check $\\Phi'=A(t)\\Phi$ on the positive half-line.",
+      "The Wronskian of a system satisfies $W'=\\operatorname{tr}A\\,W$."
+    ],
+    "answer": "The interval is $(0,\\infty)$ and $$\\det\\Phi(t)=t^{2}$$ ",
+    "steps": [
+      "A coefficient has a pole at $t=0$, so the largest positive interval with continuous coefficients is $(0,\\infty)$.",
+      "Direct differentiation and multiplication both yield $\\begin{bmatrix}2 t & 2 t\\\\1 & 1\\end{bmatrix}$.",
+      "The trace is $2/t$ and $W(1)=1$. Integrating $W'/W=2/t$ gives $W(t)=t^2$ for positive $t$.",
+      "Direct evaluation of $\\det\\Phi$ agrees, and $t^2>0$ throughout the interval."
+    ],
+    "verify": "Check the determinant at 1 and differentiate it to confirm $W'=(2/t)W$.",
+    "mistakes": [
+      "Extending the solution basis across a coefficient pole",
+      "Confusing trace with determinant"
+    ],
+    "prerequisites": [
+      "system-theory",
+      "matrix-algebra"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M041",
+    "title": "Repair two dependent solution columns",
+    "midterm": 2,
+    "topic": "fundamental",
+    "subtopic": "fundamental-matrix",
+    "tags": [
+      "distinct",
+      "system-theory"
+    ],
+    "source": {
+      "style": "Zill",
+      "section": "8.1"
+    },
+    "difficulty": "Mixed",
+    "minutes": 11,
+    "points": 4,
+    "question": "A student proposes $\\Phi(t)=\\begin{bmatrix}2 e^{- 3 t} & - 4 e^{- 3 t}\\\\e^{- 3 t} & - 2 e^{- 3 t}\\end{bmatrix}$ for the following IVP. Explain the defect, replace its second column, and solve the IVP. $$X'=\\begin{bmatrix}-7 & 8\\\\-4 & 5\\end{bmatrix}X$$  with $X(0)=\\begin{bmatrix}1\\\\0\\end{bmatrix}$. Work on all real $t$.",
+    "hints": [
+      "A fundamental matrix needs independent columns.",
+      "Find the eigenvalue missing from the proposed columns."
+    ],
+    "answer": "The corrected second column can be $\\begin{bmatrix}e^{t}\\\\e^{t}\\end{bmatrix}$. $$X(t)=\\begin{bmatrix}- e^{t} + 2 e^{- 3 t}\\\\- e^{t} + e^{- 3 t}\\end{bmatrix}$$ ",
+    "steps": [
+      "Differentiation gives the required ODE for both submitted columns, including the second column because it is $-2$ times the first.",
+      "The submitted determinant is zero everywhere. Two proportional columns span only one direction.",
+      "Use the second eigenvalue $1$. Solving $(A-I)v=0$ gives $v=(1,1)^T$, hence the replacement is $\\begin{bmatrix}e^{t}\\\\e^{t}\\end{bmatrix}$.",
+      "With this replacement the determinant is $e^{-2t}$, positive for every real $t$.",
+      "Impose the initial condition by solving $\\Phi(0)c=\\begin{bmatrix}1\\\\0\\end{bmatrix}$. The constant vector is $\\begin{bmatrix}1\\\\-1\\end{bmatrix}$."
+    ],
+    "verify": "Check the determinant of the repaired matrix is nonzero and evaluate the solution at zero.",
+    "mistakes": [
+      "Accepting a singular matrix of genuine solutions",
+      "Rescaling the first column to repair dependence"
+    ],
+    "prerequisites": [
+      "system-theory",
+      "distinct"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M042",
+    "title": "Variation of parameters with two exponential directions",
+    "midterm": 2,
+    "topic": "fundamental",
+    "subtopic": "system-variation",
+    "tags": [
+      "distinct"
+    ],
+    "source": {
+      "style": "Zill",
+      "section": "8.3.2"
+    },
+    "difficulty": "Mixed",
+    "minutes": 12,
+    "points": 4,
+    "question": "Use variation of parameters to solve the IVP. $$X'=\\begin{bmatrix}-1 & 1\\\\2 & 0\\end{bmatrix}X+\\begin{bmatrix}- t e^{- 2 t} + e^{2 t}\\\\t e^{- 2 t} + 2 e^{2 t}\\end{bmatrix}$$  with $X(0)=\\begin{bmatrix}1\\\\-2\\end{bmatrix}$. Work on all real $t$.",
+    "hints": [
+      "Take $X=\\Phi u$ with a fundamental matrix for the homogeneous system.",
+      "Solve $\\Phi u'=F$ or multiply by $\\Phi^{-1}$, then integrate and multiply back."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}\\left(- \\frac{t^{2}}{2} + e^{4 t}\\right) e^{- 2 t} - \\frac{4 e^{t}}{3} + \\frac{4 e^{- 2 t}}{3}\\\\\\frac{\\left(t^{2} + 4 e^{4 t}\\right) e^{- 2 t}}{2} - \\frac{8 e^{t}}{3} - \\frac{4 e^{- 2 t}}{3}\\end{bmatrix}$$ ",
+    "steps": [
+      "The roots of the homogeneous system are $1,-2$, with kernel directions $(1,2)^T$ and $(-1,1)^T$. The resulting column matrix is $\\Phi(t)=\\begin{bmatrix}e^{t} & - e^{- 2 t}\\\\2 e^{t} & e^{- 2 t}\\end{bmatrix}$.",
+      "Set $X=\\Phi u$. Product differentiation and $\\Phi'=A(t)\\Phi$ give $\\Phi u'=F$. Solve this matrix relation to get $$u'(t)=\\begin{bmatrix}e^{t}\\\\t\\end{bmatrix}$$ ",
+      "Integrate each transformed component separately, setting the new constants to zero for this particular solution. $$u_p(t)=\\begin{bmatrix}e^{t}\\\\\\frac{t^{2}}{2}\\end{bmatrix}$$ ",
+      "Multiply back by $\\Phi$. A particular solution is $$X_p(t)=\\begin{bmatrix}\\left(- \\frac{t^{2}}{2} + e^{4 t}\\right) e^{- 2 t}\\\\\\frac{\\left(t^{2} + 4 e^{4 t}\\right) e^{- 2 t}}{2}\\end{bmatrix}$$  The general form is $X=\\Phi c+X_p$.",
+      "Impose the initial condition by solving $\\Phi(0)c=\\begin{bmatrix}1\\\\-2\\end{bmatrix}-X_p(0)$. The constant vector is $\\begin{bmatrix}- \\frac{4}{3}\\\\- \\frac{4}{3}\\end{bmatrix}$."
+    ],
+    "verify": "Differentiate $X_p$ to check $X_p'-A(t)X_p=F$. A full answer must also contain the homogeneous modes or meet the given initial condition.",
+    "mistakes": [
+      "Applying the inverse after integration",
+      "Integrating the original forcing vector instead of the transformed vector",
+      "Dropping the independent homogeneous modes"
+    ],
+    "prerequisites": [
+      "system-theory",
+      "fundamental-matrix",
+      "distinct"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M043",
+    "title": "Variation of parameters through a rotating basis",
+    "midterm": 2,
+    "topic": "fundamental",
+    "subtopic": "system-variation",
+    "tags": [
+      "complex"
+    ],
+    "source": {
+      "style": "Zill",
+      "section": "8.3.2"
+    },
+    "difficulty": "Mixed",
+    "minutes": 12,
+    "points": 4,
+    "question": "Find the general solution using variation of parameters. $$\\begin{aligned}x' &=- x + 2 y + e^{- t}\\\\y' &=- 2 x - y\\end{aligned}$$  Work on all real $t$.",
+    "hints": [
+      "Take $X=\\Phi u$ with a fundamental matrix for the homogeneous system.",
+      "Solve $\\Phi u'=F$ or multiply by $\\Phi^{-1}$, then integrate and multiply back."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}c_{1} e^{- t} \\cos{\\left(2 t \\right)} + c_{2} e^{- t} \\sin{\\left(2 t \\right)}\\\\- c_{1} e^{- t} \\sin{\\left(2 t \\right)} + c_{2} e^{- t} \\cos{\\left(2 t \\right)} - \\frac{e^{- t}}{2}\\end{bmatrix}$$  The constants are arbitrary.",
+    "steps": [
+      "The roots are $-1\\pm2i$. Using $(1,i)^T$ with the upper root produces the two real solution columns. The resulting column matrix is $\\Phi(t)=\\begin{bmatrix}e^{- t} \\cos{\\left(2 t \\right)} & e^{- t} \\sin{\\left(2 t \\right)}\\\\- e^{- t} \\sin{\\left(2 t \\right)} & e^{- t} \\cos{\\left(2 t \\right)}\\end{bmatrix}$.",
+      "Set $X=\\Phi u$. Product differentiation and $\\Phi'=A(t)\\Phi$ give $\\Phi u'=F$. Solve this matrix relation to get $$u'(t)=\\begin{bmatrix}\\cos{\\left(2 t \\right)}\\\\\\sin{\\left(2 t \\right)}\\end{bmatrix}$$ ",
+      "Integrate each transformed component separately, setting the new constants to zero for this particular solution. $$u_p(t)=\\begin{bmatrix}\\frac{\\sin{\\left(2 t \\right)}}{2}\\\\- \\frac{\\cos{\\left(2 t \\right)}}{2}\\end{bmatrix}$$ ",
+      "Multiply back by $\\Phi$. A particular solution is $$X_p(t)=\\begin{bmatrix}0\\\\- \\frac{e^{- t}}{2}\\end{bmatrix}$$  The general form is $X=\\Phi c+X_p$."
+    ],
+    "verify": "Differentiate $X_p$ to check $X_p'-A(t)X_p=F$. A full answer must also contain the homogeneous modes or meet the given initial condition.",
+    "mistakes": [
+      "Applying the inverse after integration",
+      "Integrating the original forcing vector instead of the transformed vector",
+      "Dropping the independent homogeneous modes"
+    ],
+    "prerequisites": [
+      "system-theory",
+      "fundamental-matrix",
+      "complex"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M044",
+    "title": "Variation of parameters with a defective basis",
+    "midterm": 2,
+    "topic": "fundamental",
+    "subtopic": "system-variation",
+    "tags": [
+      "repeated"
+    ],
+    "source": {
+      "style": "Zill",
+      "section": "8.3.2"
+    },
+    "difficulty": "Mixed",
+    "minutes": 12,
+    "points": 4,
+    "question": "Use variation of parameters to solve the IVP. $$X'=\\begin{bmatrix}1 & 1\\\\0 & 1\\end{bmatrix}X+\\begin{bmatrix}0\\\\t e^{t}\\end{bmatrix}$$  with $X(-1)=\\begin{bmatrix}1\\\\0\\end{bmatrix}$. Work on all real $t$.",
+    "hints": [
+      "Take $X=\\Phi u$ with a fundamental matrix for the homogeneous system.",
+      "Solve $\\Phi u'=F$ or multiply by $\\Phi^{-1}$, then integrate and multiply back."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}\\frac{t^{3} e^{t}}{6} - \\frac{t e^{t}}{2} + \\left(- \\frac{1}{3} + e\\right) e^{t}\\\\\\frac{t^{2} e^{t}}{2} - \\frac{e^{t}}{2}\\end{bmatrix}$$ ",
+    "steps": [
+      "The repeated root is $1$. Use $v=(1,0)^T$ and $w=(0,1)^T$, which satisfy $(A-I)w=v$. The resulting column matrix is $\\Phi(t)=\\begin{bmatrix}e^{t} & t e^{t}\\\\0 & e^{t}\\end{bmatrix}$.",
+      "Set $X=\\Phi u$. Product differentiation and $\\Phi'=A(t)\\Phi$ give $\\Phi u'=F$. Solve this matrix relation to get $$u'(t)=\\begin{bmatrix}- t^{2}\\\\t\\end{bmatrix}$$ ",
+      "Integrate each transformed component separately, setting the new constants to zero for this particular solution. $$u_p(t)=\\begin{bmatrix}- \\frac{t^{3}}{3}\\\\\\frac{t^{2}}{2}\\end{bmatrix}$$ ",
+      "Multiply back by $\\Phi$. A particular solution is $$X_p(t)=\\begin{bmatrix}\\frac{t^{3} e^{t}}{6}\\\\\\frac{t^{2} e^{t}}{2}\\end{bmatrix}$$  The general form is $X=\\Phi c+X_p$.",
+      "Impose the initial condition by solving $\\Phi(-1)c=\\begin{bmatrix}1\\\\0\\end{bmatrix}-X_p(-1)$. The constant vector is $\\begin{bmatrix}- \\frac{1}{3} + e\\\\- \\frac{1}{2}\\end{bmatrix}$."
+    ],
+    "verify": "Differentiate $X_p$ to check $X_p'-A(t)X_p=F$. A full answer must also contain the homogeneous modes or meet the given initial condition.",
+    "mistakes": [
+      "Applying the inverse after integration",
+      "Integrating the original forcing vector instead of the transformed vector",
+      "Dropping the independent homogeneous modes"
+    ],
+    "prerequisites": [
+      "system-theory",
+      "fundamental-matrix",
+      "repeated"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M045",
+    "title": "Logarithmic forcing on a positive-shift interval",
+    "midterm": 2,
+    "topic": "fundamental",
+    "subtopic": "system-variation",
+    "tags": [
+      "distinct"
+    ],
+    "source": {
+      "style": "Zill",
+      "section": "8.3.2"
+    },
+    "difficulty": "Mixed",
+    "minutes": 12,
+    "points": 4,
+    "question": "Use variation of parameters to solve the IVP. $$X'=\\begin{bmatrix}0 & 1\\\\2 & 1\\end{bmatrix}X+\\begin{bmatrix}\\frac{e^{- t}}{t + 1} + \\frac{e^{2 t}}{\\left(t + 1\\right)^{2}}\\\\- \\frac{e^{- t}}{t + 1} + \\frac{2 e^{2 t}}{\\left(t + 1\\right)^{2}}\\end{bmatrix}$$  with $X(0)=\\begin{bmatrix}1\\\\2\\end{bmatrix}$. Work on $t>-1$.",
+    "hints": [
+      "Take $X=\\Phi u$ with a fundamental matrix for the homogeneous system.",
+      "Solve $\\Phi u'=F$ or multiply by $\\Phi^{-1}$, then integrate and multiply back."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}2 e^{2 t} + \\frac{\\left(\\left(t + 1\\right) \\log{\\left(t + 1 \\right)} - e^{3 t}\\right) e^{- t}}{t + 1}\\\\4 e^{2 t} + \\frac{\\left(- \\left(t + 1\\right) \\log{\\left(t + 1 \\right)} - 2 e^{3 t}\\right) e^{- t}}{t + 1}\\end{bmatrix}$$ ",
+    "steps": [
+      "For the homogeneous roots $-1,2$, the kernel directions are $(1,-1)^T$ and $(1,2)^T$. The resulting column matrix is $\\Phi(t)=\\begin{bmatrix}e^{- t} & e^{2 t}\\\\- e^{- t} & 2 e^{2 t}\\end{bmatrix}$.",
+      "Set $X=\\Phi u$. Product differentiation and $\\Phi'=A(t)\\Phi$ give $\\Phi u'=F$. Solve this matrix relation to get $$u'(t)=\\begin{bmatrix}\\frac{1}{t + 1}\\\\\\frac{1}{\\left(t + 1\\right)^{2}}\\end{bmatrix}$$ ",
+      "Integrate each transformed component separately, setting the new constants to zero for this particular solution. $$u_p(t)=\\begin{bmatrix}\\log{\\left(t + 1 \\right)}\\\\- \\frac{1}{t + 1}\\end{bmatrix}$$ ",
+      "Multiply back by $\\Phi$. A particular solution is $$X_p(t)=\\begin{bmatrix}\\frac{\\left(\\left(t + 1\\right) \\log{\\left(t + 1 \\right)} - e^{3 t}\\right) e^{- t}}{t + 1}\\\\\\frac{\\left(- \\left(t + 1\\right) \\log{\\left(t + 1 \\right)} - 2 e^{3 t}\\right) e^{- t}}{t + 1}\\end{bmatrix}$$  The general form is $X=\\Phi c+X_p$.",
+      "Impose the initial condition by solving $\\Phi(0)c=\\begin{bmatrix}1\\\\2\\end{bmatrix}-X_p(0)$. The constant vector is $\\begin{bmatrix}0\\\\2\\end{bmatrix}$."
+    ],
+    "verify": "Differentiate $X_p$ to check $X_p'-A(t)X_p=F$. A full answer must also contain the homogeneous modes or meet the given initial condition.",
+    "mistakes": [
+      "Applying the inverse after integration",
+      "Integrating the original forcing vector instead of the transformed vector",
+      "Dropping the independent homogeneous modes"
+    ],
+    "prerequisites": [
+      "system-theory",
+      "fundamental-matrix",
+      "distinct"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M046",
+    "title": "Three-dimensional forcing and a shifted logarithm",
+    "midterm": 2,
+    "topic": "fundamental",
+    "subtopic": "system-variation",
+    "tags": [
+      "distinct"
+    ],
+    "source": {
+      "style": "Zill",
+      "section": "8.3.2"
+    },
+    "difficulty": "Mixed",
+    "minutes": 15,
+    "points": 4,
+    "question": "Find the general solution using variation of parameters. $$X'=\\begin{bmatrix}-1 & 1 & 0\\\\0 & 0 & 0\\\\-3 & 3 & 2\\end{bmatrix}X+\\begin{bmatrix}e^{- t} \\sin{\\left(t \\right)} + e^{- t}\\\\e^{- t}\\\\e^{- t} \\sin{\\left(t \\right)} + \\frac{e^{2 t}}{t + 2}\\end{bmatrix}$$  Work on $t>-2$.",
+    "hints": [
+      "Take $X=\\Phi u$ with a fundamental matrix for the homogeneous system.",
+      "Solve $\\Phi u'=F$ or multiply by $\\Phi^{-1}$, then integrate and multiply back."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}c_{1} e^{- t} + c_{2} - \\left(\\cos{\\left(t \\right)} + 1\\right) e^{- t}\\\\c_{2} - e^{- t}\\\\c_{1} e^{- t} + c_{3} e^{2 t} + \\left(e^{3 t} \\log{\\left(t + 2 \\right)} - \\cos{\\left(t \\right)}\\right) e^{- t}\\end{bmatrix}$$  The constants are arbitrary.",
+    "steps": [
+      "The three roots are $-1,0,2$. Corresponding kernel directions are $(1,0,1)^T$, $(1,1,0)^T$, and $(0,0,1)^T$. The resulting column matrix is $\\Phi(t)=\\begin{bmatrix}e^{- t} & 1 & 0\\\\0 & 1 & 0\\\\e^{- t} & 0 & e^{2 t}\\end{bmatrix}$.",
+      "Set $X=\\Phi u$. Product differentiation and $\\Phi'=A(t)\\Phi$ give $\\Phi u'=F$. Solve this matrix relation to get $$u'(t)=\\begin{bmatrix}\\sin{\\left(t \\right)}\\\\e^{- t}\\\\\\frac{1}{t + 2}\\end{bmatrix}$$ ",
+      "Integrate each transformed component separately, setting the new constants to zero for this particular solution. $$u_p(t)=\\begin{bmatrix}- \\cos{\\left(t \\right)}\\\\- e^{- t}\\\\\\log{\\left(t + 2 \\right)}\\end{bmatrix}$$ ",
+      "Multiply back by $\\Phi$. A particular solution is $$X_p(t)=\\begin{bmatrix}- \\left(\\cos{\\left(t \\right)} + 1\\right) e^{- t}\\\\- e^{- t}\\\\\\left(e^{3 t} \\log{\\left(t + 2 \\right)} - \\cos{\\left(t \\right)}\\right) e^{- t}\\end{bmatrix}$$  The general form is $X=\\Phi c+X_p$."
+    ],
+    "verify": "Differentiate $X_p$ to check $X_p'-A(t)X_p=F$. A full answer must also contain the homogeneous modes or meet the given initial condition.",
+    "mistakes": [
+      "Applying the inverse after integration",
+      "Integrating the original forcing vector instead of the transformed vector",
+      "Dropping the independent homogeneous modes"
+    ],
+    "prerequisites": [
+      "system-theory",
+      "fundamental-matrix",
+      "distinct"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M047",
+    "title": "Variation of parameters with a variable coefficient matrix",
+    "midterm": 2,
+    "topic": "fundamental",
+    "subtopic": "system-variation",
+    "tags": [],
+    "source": {
+      "style": "Boyce",
+      "section": "7.9"
+    },
+    "difficulty": "Hard",
+    "minutes": 12,
+    "points": 4,
+    "question": "Use variation of parameters to solve the IVP. $$X'=\\begin{bmatrix}\\frac{1}{t} & 0\\\\3 & - \\frac{1}{t}\\end{bmatrix}X+\\begin{bmatrix}1\\\\t + 1\\end{bmatrix}$$  with $X(1)=\\begin{bmatrix}1\\\\1\\end{bmatrix}$. Work on $t>0$.",
+    "hints": [
+      "Take $X=\\Phi u$ with a fundamental matrix for the homogeneous system.",
+      "Solve $\\Phi u'=F$ or multiply by $\\Phi^{-1}$, then integrate and multiply back."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}t \\log{\\left(t \\right)} + t\\\\t^{2} + t \\left(t \\log{\\left(t \\right)} + \\frac{1}{2}\\right) - \\frac{1}{2 t}\\end{bmatrix}$$ ",
+    "steps": [
+      "For $t>0$, the first homogeneous row is $x'=x/t$, giving $x=c_1t$. The second row is $y'+y/t=3x$. Multiplying by $t$ and integrating gives $y=c_1t^2+c_2/t$. The resulting column matrix is $\\Phi(t)=\\begin{bmatrix}t & 0\\\\t^{2} & \\frac{1}{t}\\end{bmatrix}$.",
+      "Set $X=\\Phi u$. Product differentiation and $\\Phi'=A(t)\\Phi$ give $\\Phi u'=F$. Solve this matrix relation to get $$u'(t)=\\begin{bmatrix}\\frac{1}{t}\\\\t\\end{bmatrix}$$ ",
+      "Integrate each transformed component separately, setting the new constants to zero for this particular solution. $$u_p(t)=\\begin{bmatrix}\\log{\\left(t \\right)}\\\\\\frac{t^{2}}{2}\\end{bmatrix}$$ ",
+      "Multiply back by $\\Phi$. A particular solution is $$X_p(t)=\\begin{bmatrix}t \\log{\\left(t \\right)}\\\\t \\left(t \\log{\\left(t \\right)} + \\frac{1}{2}\\right)\\end{bmatrix}$$  The general form is $X=\\Phi c+X_p$.",
+      "Impose the initial condition by solving $\\Phi(1)c=\\begin{bmatrix}1\\\\1\\end{bmatrix}-X_p(1)$. The constant vector is $\\begin{bmatrix}1\\\\- \\frac{1}{2}\\end{bmatrix}$."
+    ],
+    "verify": "Differentiate $X_p$ to check $X_p'-A(t)X_p=F$. A full answer must also contain the homogeneous modes or meet the given initial condition.",
+    "mistakes": [
+      "Applying the inverse after integration",
+      "Integrating the original forcing vector instead of the transformed vector",
+      "Dropping the independent homogeneous modes"
+    ],
+    "prerequisites": [
+      "system-theory",
+      "fundamental-matrix"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M048",
+    "title": "Forcing along a rotating homogeneous mode",
+    "midterm": 2,
+    "topic": "fundamental",
+    "subtopic": "system-variation",
+    "tags": [
+      "complex"
+    ],
+    "source": {
+      "style": "Zill",
+      "section": "8.3.2"
+    },
+    "difficulty": "Mixed",
+    "minutes": 12,
+    "points": 4,
+    "question": "Use variation of parameters to solve the IVP. $$X'=\\begin{bmatrix}0 & 3\\\\-3 & 0\\end{bmatrix}X+\\begin{bmatrix}\\cos{\\left(3 t \\right)}\\\\- \\sin{\\left(3 t \\right)}\\end{bmatrix}$$  with $X(0)=\\begin{bmatrix}0\\\\2\\end{bmatrix}$. Work on all real $t$.",
+    "hints": [
+      "Take $X=\\Phi u$ with a fundamental matrix for the homogeneous system.",
+      "Solve $\\Phi u'=F$ or multiply by $\\Phi^{-1}$, then integrate and multiply back."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}t \\cos{\\left(3 t \\right)} + 2 \\sin{\\left(3 t \\right)}\\\\- t \\sin{\\left(3 t \\right)} + 2 \\cos{\\left(3 t \\right)}\\end{bmatrix}$$ ",
+    "steps": [
+      "The eigenvalues are $\\pm3i$ with upper eigenvector $(1,i)^T$. Their real modes give a rotation matrix. The resulting column matrix is $\\Phi(t)=\\begin{bmatrix}\\cos{\\left(3 t \\right)} & \\sin{\\left(3 t \\right)}\\\\- \\sin{\\left(3 t \\right)} & \\cos{\\left(3 t \\right)}\\end{bmatrix}$.",
+      "Set $X=\\Phi u$. Product differentiation and $\\Phi'=A(t)\\Phi$ give $\\Phi u'=F$. Solve this matrix relation to get $$u'(t)=\\begin{bmatrix}1\\\\0\\end{bmatrix}$$ ",
+      "Integrate each transformed component separately, setting the new constants to zero for this particular solution. $$u_p(t)=\\begin{bmatrix}t\\\\0\\end{bmatrix}$$ ",
+      "Multiply back by $\\Phi$. A particular solution is $$X_p(t)=\\begin{bmatrix}t \\cos{\\left(3 t \\right)}\\\\- t \\sin{\\left(3 t \\right)}\\end{bmatrix}$$  The general form is $X=\\Phi c+X_p$.",
+      "Impose the initial condition by solving $\\Phi(0)c=\\begin{bmatrix}0\\\\2\\end{bmatrix}-X_p(0)$. The constant vector is $\\begin{bmatrix}0\\\\2\\end{bmatrix}$."
+    ],
+    "verify": "Differentiate $X_p$ to check $X_p'-A(t)X_p=F$. A full answer must also contain the homogeneous modes or meet the given initial condition.",
+    "mistakes": [
+      "Applying the inverse after integration",
+      "Integrating the original forcing vector instead of the transformed vector",
+      "Dropping the independent homogeneous modes"
+    ],
+    "prerequisites": [
+      "system-theory",
+      "fundamental-matrix",
+      "complex"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M049",
+    "title": "Constant forcing and equilibrium displacement",
+    "midterm": 2,
+    "topic": "fundamental",
+    "subtopic": "system-undetermined",
+    "tags": [],
+    "source": {
+      "style": "Zill",
+      "section": "8.3.1"
+    },
+    "difficulty": "Medium",
+    "minutes": 8,
+    "points": 4,
+    "question": "Find the general solution using undetermined coefficients. $$\\begin{aligned}x' &=2 x - 3 y + 3\\\\y' &=- y - 2\\end{aligned}$$  Work on all real $t$.",
+    "hints": [
+      "A constant particular trial has zero derivative.",
+      "Solve $Ab=-F$ row by row."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}c_{1} e^{2 t} + c_{2} e^{- t} - \\frac{9}{2}\\\\c_{2} e^{- t} - 2\\end{bmatrix}$$  The constants are arbitrary.",
+    "steps": [
+      "The triangular matrix has roots $2,-1$. The corresponding directions are $(1,0)^T$ and $(1,1)^T$. The homogeneous basis matrix is $\\begin{bmatrix}e^{2 t} & e^{- t}\\\\0 & e^{- t}\\end{bmatrix}$.",
+      "Try a constant vector $b$ so $X_p'=0$.",
+      "The relation $Ab=-F$ gives $-b_2-2=0$ and $2b_1-3b_2+3=0$.",
+      "The second row gives $b_2=-2$ and the first gives $b_1=-9/2$.",
+      "The coefficients give $$X_p(t)=\\begin{bmatrix}- \\frac{9}{2}\\\\-2\\end{bmatrix}$$  Add the homogeneous solution $\\Phi c$."
+    ],
+    "verify": "Substitute the trial result into $X_p'-AX_p$ and compare every forcing coefficient.",
+    "mistakes": [
+      "Using one scalar trial coefficient for the whole vector",
+      "Forgetting a resonant power of time or the homogeneous terms"
+    ],
+    "prerequisites": [
+      "system-theory"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M050",
+    "title": "Match vector coefficients of a linear polynomial",
+    "midterm": 2,
+    "topic": "fundamental",
+    "subtopic": "system-undetermined",
+    "tags": [
+      "distinct"
+    ],
+    "source": {
+      "style": "Zill",
+      "section": "8.3.1"
+    },
+    "difficulty": "Hard",
+    "minutes": 12,
+    "points": 4,
+    "question": "Find the general solution using undetermined coefficients. $$X'=\\begin{bmatrix}-1 & 0\\\\2 & 3\\end{bmatrix}X+\\begin{bmatrix}4 t - 1\\\\5 - 2 t\\end{bmatrix}$$  Work on all real $t$.",
+    "hints": [
+      "The derivative of the trial is constant.",
+      "Solve for the slope before the intercept."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}c_{1} e^{- t} + 4 t - 5\\\\- \\frac{c_{1} e^{- t}}{2} + c_{2} e^{3 t} - 2 t + 1\\end{bmatrix}$$  The constants are arbitrary.",
+    "steps": [
+      "The roots are $-1,3$. Choose eigenvectors along $(1,-1/2)^T$ and $(0,1)^T$. The homogeneous basis matrix is $\\begin{bmatrix}e^{- t} & 0\\\\- \\frac{e^{- t}}{2} & e^{3 t}\\end{bmatrix}$.",
+      "Try $X_p=tu+v$. Its derivative is $u$.",
+      "Match $t^1$ coefficients to get $Au=-f_1$. The two rows give $u_1=4$, $u_2=-2$.",
+      "Match constant terms to get $Av=u-f_0=(5,-7)^T$. Solving gives $v=(-5,1)^T$.",
+      "The coefficients give $$X_p(t)=\\begin{bmatrix}4 t - 5\\\\1 - 2 t\\end{bmatrix}$$  Add the homogeneous solution $\\Phi c$."
+    ],
+    "verify": "Substitute the trial result into $X_p'-AX_p$ and compare every forcing coefficient.",
+    "mistakes": [
+      "Using one scalar trial coefficient for the whole vector",
+      "Forgetting a resonant power of time or the homogeneous terms"
+    ],
+    "prerequisites": [
+      "system-theory",
+      "distinct"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M051",
+    "title": "Nonresonant exponential trial and an initial state",
+    "midterm": 2,
+    "topic": "fundamental",
+    "subtopic": "system-undetermined",
+    "tags": [
+      "distinct"
+    ],
+    "source": {
+      "style": "Zill",
+      "section": "8.3.1"
+    },
+    "difficulty": "Mixed",
+    "minutes": 12,
+    "points": 4,
+    "question": "Solve the IVP using undetermined coefficients. $$X'=\\begin{bmatrix}-2 & 1\\\\0 & 1\\end{bmatrix}X+\\begin{bmatrix}2 e^{3 t}\\\\4 e^{3 t}\\end{bmatrix}$$  with $X(0)=\\begin{bmatrix}0\\\\1\\end{bmatrix}$. Work on all real $t$.",
+    "hints": [
+      "Differentiate the exponent first.",
+      "Use $3I-A$ to solve the vector equation."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}\\frac{4 e^{3 t}}{5} - \\frac{e^{t}}{3} - \\frac{7 e^{- 2 t}}{15}\\\\2 e^{3 t} - e^{t}\\end{bmatrix}$$ ",
+    "steps": [
+      "The homogeneous roots are $-2,1$ with directions $(1,0)^T$ and $(1,3)^T$. The homogeneous basis matrix is $\\begin{bmatrix}e^{- 2 t} & e^{t}\\\\0 & 3 e^{t}\\end{bmatrix}$.",
+      "Try $X_p=e^{3t}q$ because 3 is absent from the homogeneous spectrum.",
+      "Cancel $e^{3t}$ to obtain $(3I-A)q=(2,4)^T$.",
+      "The lower row is $2q_2=4$. The upper row is $5q_1-q_2=2$. Hence $q=(4/5,2)^T$.",
+      "The coefficients give $$X_p(t)=\\begin{bmatrix}\\frac{4 e^{3 t}}{5}\\\\2 e^{3 t}\\end{bmatrix}$$  Add the homogeneous solution $\\Phi c$.",
+      "Impose the initial condition by solving $\\Phi(0)c=\\begin{bmatrix}0\\\\1\\end{bmatrix}-X_p(0)$. The constant vector is $\\begin{bmatrix}- \\frac{7}{15}\\\\- \\frac{1}{3}\\end{bmatrix}$."
+    ],
+    "verify": "Substitute the trial result into $X_p'-AX_p$ and compare every forcing coefficient.",
+    "mistakes": [
+      "Using one scalar trial coefficient for the whole vector",
+      "Forgetting a resonant power of time or the homogeneous terms"
+    ],
+    "prerequisites": [
+      "system-theory",
+      "distinct"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M052",
+    "title": "One resonant and one nonresonant forcing component",
+    "midterm": 2,
+    "topic": "fundamental",
+    "subtopic": "system-undetermined",
+    "tags": [
+      "distinct"
+    ],
+    "source": {
+      "style": "Zill",
+      "section": "8.3.1"
+    },
+    "difficulty": "Mixed",
+    "minutes": 12,
+    "points": 4,
+    "question": "Find the general solution using undetermined coefficients. $$X'=\\begin{bmatrix}2 & 3\\\\0 & -1\\end{bmatrix}X+\\begin{bmatrix}e^{2 t}\\\\3 e^{2 t}\\end{bmatrix}$$  Work on all real $t$.",
+    "hints": [
+      "Project into the eigenbasis to see precisely where resonance occurs.",
+      "The $e^{2t}$ forcing is resonant only in the first scalar equation."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}c_{1} e^{2 t} - c_{2} e^{- t} + \\left(4 t - 1\\right) e^{2 t}\\\\c_{2} e^{- t} + e^{2 t}\\end{bmatrix}$$  The constants are arbitrary.",
+    "steps": [
+      "The roots are $2,-1$ with eigenvectors $v_1=(1,0)^T$ and $v_2=(-1,1)^T$. The homogeneous basis matrix is $\\begin{bmatrix}e^{2 t} & - e^{- t}\\\\0 & e^{- t}\\end{bmatrix}$.",
+      "Decompose $(1,3)^T=4v_1+3v_2$ and write $X=z_1v_1+z_2v_2$.",
+      "The scalar equations are $z_1'-2z_1=4e^{2t}$ and $z_2'+z_2=3e^{2t}$.",
+      "For the first equation try $a t e^{2t}$, giving $a=4$. For the second try $b e^{2t}$, giving $3b=3$.",
+      "Recombine the particular scalar modes to get $e^{2t}(4t v_1+v_2)$.",
+      "The coefficients give $$X_p(t)=\\begin{bmatrix}\\left(4 t - 1\\right) e^{2 t}\\\\e^{2 t}\\end{bmatrix}$$  Add the homogeneous solution $\\Phi c$."
+    ],
+    "verify": "Substitute the trial result into $X_p'-AX_p$ and compare every forcing coefficient.",
+    "mistakes": [
+      "Using one scalar trial coefficient for the whole vector",
+      "Forgetting a resonant power of time or the homogeneous terms"
+    ],
+    "prerequisites": [
+      "system-theory",
+      "distinct"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M053",
+    "title": "Two forcing vectors for cosine and sine",
+    "midterm": 2,
+    "topic": "fundamental",
+    "subtopic": "system-undetermined",
+    "tags": [
+      "complex"
+    ],
+    "source": {
+      "style": "Zill",
+      "section": "8.3.1"
+    },
+    "difficulty": "Mixed",
+    "minutes": 12,
+    "points": 4,
+    "question": "Find the general solution using undetermined coefficients. $$\\begin{aligned}x' &=- x + 2 y - 2 \\sin{\\left(t \\right)} + 3 \\cos{\\left(t \\right)}\\\\y' &=- 2 x - y + 4 \\sin{\\left(t \\right)} + \\cos{\\left(t \\right)}\\end{aligned}$$  Work on all real $t$.",
+    "hints": [
+      "Keep the minus sign when differentiating cosine.",
+      "The cosine relation gives $v$ in terms of $u$."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}c_{1} e^{- t} \\cos{\\left(2 t \\right)} + c_{2} e^{- t} \\sin{\\left(2 t \\right)} + \\frac{9 \\sin{\\left(t \\right)}}{10} + \\frac{3 \\cos{\\left(t \\right)}}{10}\\\\- c_{1} e^{- t} \\sin{\\left(2 t \\right)} + c_{2} e^{- t} \\cos{\\left(2 t \\right)} + \\frac{13 \\sin{\\left(t \\right)}}{10} - \\frac{9 \\cos{\\left(t \\right)}}{10}\\end{bmatrix}$$  The constants are arbitrary.",
+    "steps": [
+      "The homogeneous roots are $-1\\pm2i$. Use the real and imaginary parts of $e^{(-1+2i)t}(1,i)^T$. The homogeneous basis matrix is $\\begin{bmatrix}e^{- t} \\cos{\\left(2 t \\right)} & e^{- t} \\sin{\\left(2 t \\right)}\\\\- e^{- t} \\sin{\\left(2 t \\right)} & e^{- t} \\cos{\\left(2 t \\right)}\\end{bmatrix}$.",
+      "Try $X_p=u\\cos t+v\\sin t$, so $X_p'=v\\cos t-u\\sin t$.",
+      "The cosine and sine relations are $-Au+v=f$ and $-u-Av=g$.",
+      "Eliminate $v=f+Au$ to solve $(-I-A^2)u=g+Af$. This gives $u=\\begin{bmatrix}\\frac{3}{10}\\\\- \\frac{9}{10}\\end{bmatrix}$ and then $v=\\begin{bmatrix}\\frac{9}{10}\\\\\\frac{13}{10}\\end{bmatrix}$.",
+      "The coefficients give $$X_p(t)=\\begin{bmatrix}\\frac{9 \\sin{\\left(t \\right)}}{10} + \\frac{3 \\cos{\\left(t \\right)}}{10}\\\\\\frac{13 \\sin{\\left(t \\right)}}{10} - \\frac{9 \\cos{\\left(t \\right)}}{10}\\end{bmatrix}$$  Add the homogeneous solution $\\Phi c$."
+    ],
+    "verify": "Substitute the trial result into $X_p'-AX_p$ and compare every forcing coefficient.",
+    "mistakes": [
+      "Using one scalar trial coefficient for the whole vector",
+      "Forgetting a resonant power of time or the homogeneous terms"
+    ],
+    "prerequisites": [
+      "system-theory",
+      "complex"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M054",
+    "title": "Resonant forcing down a Jordan chain",
+    "midterm": 2,
+    "topic": "fundamental",
+    "subtopic": "system-undetermined",
+    "tags": [
+      "repeated"
+    ],
+    "source": {
+      "style": "Zill",
+      "section": "8.3.1"
+    },
+    "difficulty": "Mixed",
+    "minutes": 12,
+    "points": 4,
+    "question": "Find the general solution using undetermined coefficients. $$X'=\\begin{bmatrix}-1 & 1\\\\0 & -1\\end{bmatrix}X+\\begin{bmatrix}0\\\\6 e^{- t}\\end{bmatrix}$$  Work on all real $t$.",
+    "hints": [
+      "Begin with the uncoupled second row.",
+      "The forcing inherited by the first row already contains $t$."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}c_{1} e^{- t} + c_{2} t e^{- t} + 3 t^{2} e^{- t}\\\\c_{2} e^{- t} + 6 t e^{- t}\\end{bmatrix}$$  The constants are arbitrary.",
+    "steps": [
+      "The root $-1$ is defective. Use the chain $v=(1,0)^T$, $w=(0,1)^T$ with $(A+I)w=v$. The homogeneous basis matrix is $\\begin{bmatrix}e^{- t} & t e^{- t}\\\\0 & e^{- t}\\end{bmatrix}$.",
+      "The second row is $y'+y=6e^{-t}$. A trial $a t e^{-t}$ gives $a=6$.",
+      "The first row is then $x'+x=6t e^{-t}$. Try $b t^2 e^{-t}$, which gives $2bt e^{-t}$ on the left.",
+      "Match $2b=6$ to obtain $b=3$.",
+      "The coefficients give $$X_p(t)=\\begin{bmatrix}3 t^{2} e^{- t}\\\\6 t e^{- t}\\end{bmatrix}$$  Add the homogeneous solution $\\Phi c$."
+    ],
+    "verify": "Substitute the trial result into $X_p'-AX_p$ and compare every forcing coefficient.",
+    "mistakes": [
+      "Using one scalar trial coefficient for the whole vector",
+      "Forgetting a resonant power of time or the homogeneous terms"
+    ],
+    "prerequisites": [
+      "system-theory",
+      "repeated"
+    ],
+    "verification": "symbolic"
+  },
+  {
+    "id": "M055",
+    "title": "Superpose three different forcing trials",
+    "midterm": 2,
+    "topic": "fundamental",
+    "subtopic": "system-undetermined",
+    "tags": [
+      "distinct"
+    ],
+    "source": {
+      "style": "Zill",
+      "section": "8.3.1"
+    },
+    "difficulty": "Mixed",
+    "minutes": 12,
+    "points": 4,
+    "question": "Solve the IVP using undetermined coefficients. $$X'=\\begin{bmatrix}- \\frac{1}{2} & \\frac{3}{2}\\\\\\frac{3}{2} & - \\frac{1}{2}\\end{bmatrix}X+\\begin{bmatrix}t e^{t} + 2 + e^{- t}\\\\t e^{t} - 1 - e^{- t}\\end{bmatrix}$$  with $X(0)=\\begin{bmatrix}1\\\\1\\end{bmatrix}$. Work on all real $t$.",
+    "hints": [
+      "Use linearity to split the three forcing terms.",
+      "The component directed along $v_1$ has a resonant exponential rate."
+    ],
+    "answer": "$$X(t)=\\begin{bmatrix}\\frac{t^{2} e^{t}}{2} + \\frac{3 e^{t}}{2} + \\frac{1}{4} + e^{- t} - \\frac{7 e^{- 2 t}}{4}\\\\\\frac{t^{2} e^{t}}{2} + \\frac{3 e^{t}}{2} - \\frac{5}{4} - e^{- t} + \\frac{7 e^{- 2 t}}{4}\\end{bmatrix}$$ ",
+    "steps": [
+      "The homogeneous roots are $1,-2$, with directions $v_1=(1,1)^T$, $v_2=(1,-1)^T$. The homogeneous basis matrix is $\\begin{bmatrix}e^{t} & e^{- 2 t}\\\\e^{t} & - e^{- 2 t}\\end{bmatrix}$.",
+      "For the constant forcing, solve $Ab=-f_0$. The result is $b=\\begin{bmatrix}\\frac{1}{4}\\\\- \\frac{5}{4}\\end{bmatrix}$.",
+      "Forcing $t e^t v_1$ is resonant. Try $a t^2e^t v_1$, whose derivative minus its image under $A$ is $2a t e^t v_1$. Thus $a=1/2$.",
+      "For forcing $e^{-t}v_2$, use $b e^{-t}v_2$. Its residual is $(-1-(-2))b e^{-t}v_2$, so $b=1$.",
+      "Linearity lets you add the constant, resonant and nonresonant particular terms.",
+      "The coefficients give $$X_p(t)=\\begin{bmatrix}\\frac{t^{2} e^{t}}{2} + \\frac{1}{4} + e^{- t}\\\\\\frac{t^{2} e^{t}}{2} - \\frac{5}{4} - e^{- t}\\end{bmatrix}$$  Add the homogeneous solution $\\Phi c$.",
+      "Impose the initial condition by solving $\\Phi(0)c=\\begin{bmatrix}1\\\\1\\end{bmatrix}-X_p(0)$. The constant vector is $\\begin{bmatrix}\\frac{3}{2}\\\\- \\frac{7}{4}\\end{bmatrix}$."
+    ],
+    "verify": "Substitute the trial result into $X_p'-AX_p$ and compare every forcing coefficient.",
+    "mistakes": [
+      "Using one scalar trial coefficient for the whole vector",
+      "Forgetting a resonant power of time or the homogeneous terms"
+    ],
+    "prerequisites": [
+      "system-theory",
+      "distinct"
+    ],
+    "verification": "symbolic"
+  }
+]
